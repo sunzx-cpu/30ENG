@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.eng.mapper.CompanyConfigMapper">
+    
+    <resultMap type="CompanyConfig" id="CompanyConfigResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="logo"    column="logo"    />
+        <result property="cover"    column="cover"    />
+        <result property="carousel"    column="carousel"    />
+        <result property="intro"    column="intro"    />
+        <result property="phone"    column="phone"    />
+        <result property="email"    column="email"    />
+        <result property="businessHours"    column="business_hours"    />
+        <result property="address"    column="address"    />
+        <result property="lng"    column="lng"    />
+        <result property="lat"    column="lat"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+    </resultMap>
+
+    <sql id="selectCompanyConfigVo">
+        select id, name, logo, cover, carousel, intro, phone, email, business_hours, address, lng, lat, create_by, create_time, update_by, update_time from en_company_config
+    </sql>
+
+    <select id="selectCompanyConfigList" parameterType="CompanyConfig" resultMap="CompanyConfigResult">
+        <include refid="selectCompanyConfigVo"/>
+        <where>  
+        </where>
+    </select>
+    
+    <select id="selectCompanyConfigById" parameterType="Long" resultMap="CompanyConfigResult">
+        <include refid="selectCompanyConfigVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertCompanyConfig" parameterType="CompanyConfig" useGeneratedKeys="true" keyProperty="id">
+        insert into en_company_config
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">name,</if>
+            <if test="logo != null and logo != ''">logo,</if>
+            <if test="cover != null and cover != ''">cover,</if>
+            <if test="carousel != null and carousel != ''">carousel,</if>
+            <if test="intro != null and intro != ''">intro,</if>
+            <if test="phone != null and phone != ''">phone,</if>
+            <if test="email != null and email != ''">email,</if>
+            <if test="businessHours != null and businessHours != ''">business_hours,</if>
+            <if test="address != null and address != ''">address,</if>
+            <if test="lng != null">lng,</if>
+            <if test="lat != null">lat,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null and name != ''">#{name},</if>
+            <if test="logo != null and logo != ''">#{logo},</if>
+            <if test="cover != null and cover != ''">#{cover},</if>
+            <if test="carousel != null and carousel != ''">#{carousel},</if>
+            <if test="intro != null and intro != ''">#{intro},</if>
+            <if test="phone != null and phone != ''">#{phone},</if>
+            <if test="email != null and email != ''">#{email},</if>
+            <if test="businessHours != null and businessHours != ''">#{businessHours},</if>
+            <if test="address != null and address != ''">#{address},</if>
+            <if test="lng != null">#{lng},</if>
+            <if test="lat != null">#{lat},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCompanyConfig" parameterType="CompanyConfig">
+        update en_company_config
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null and name != ''">name = #{name},</if>
+            <if test="logo != null and logo != ''">logo = #{logo},</if>
+            <if test="cover != null and cover != ''">cover = #{cover},</if>
+            <if test="carousel != null and carousel != ''">carousel = #{carousel},</if>
+            <if test="intro != null and intro != ''">intro = #{intro},</if>
+            <if test="phone != null and phone != ''">phone = #{phone},</if>
+            <if test="email != null and email != ''">email = #{email},</if>
+            <if test="businessHours != null and businessHours != ''">business_hours = #{businessHours},</if>
+            <if test="address != null and address != ''">address = #{address},</if>
+            <if test="lng != null">lng = #{lng},</if>
+            <if test="lat != null">lat = #{lat},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCompanyConfigById" parameterType="Long">
+        delete from en_company_config where id = #{id}
+    </delete>
+
+    <delete id="deleteCompanyConfigByIds" parameterType="String">
+        delete from en_company_config where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

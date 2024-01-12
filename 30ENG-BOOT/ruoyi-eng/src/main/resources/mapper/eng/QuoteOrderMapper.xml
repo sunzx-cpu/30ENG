@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.eng.mapper.QuoteOrderMapper">
+    
+    <resultMap type="QuoteOrder" id="QuoteOrderResult">
+        <result property="id"    column="id"    />
+        <result property="userId"    column="user_id"    />
+        <result property="categoryId"    column="category_id"    />
+        <result property="productId"    column="product_id"    />
+        <result property="decorationDate"    column="decoration_date"    />
+        <result property="decorationPrice"    column="decoration_price"    />
+        <result property="unitSize"    column="unit_size"    />
+        <result property="homeName"    column="home_name"    />
+        <result property="specialRequirements"    column="special_requirements"    />
+        <result property="createBy"    column="create_by"    />
+        <result property="createTime"    column="create_time"    />
+        <result property="updateBy"    column="update_by"    />
+        <result property="updateTime"    column="update_time"    />
+        <result property="delFlag"    column="del_flag"    />
+    </resultMap>
+
+    <sql id="selectQuoteOrderVo">
+        select id, user_id, category_id, product_id, decoration_date, decoration_price, unit_size, home_name, special_requirements, create_by, create_time, update_by, update_time, del_flag from en_quote_order
+    </sql>
+
+    <select id="selectQuoteOrderList" parameterType="QuoteOrder" resultMap="QuoteOrderResult">
+        <include refid="selectQuoteOrderVo"/>
+        <where>  
+            <if test="categoryId != null "> and category_id = #{categoryId}</if>
+            <if test="decorationDate != null "> and decoration_date = #{decorationDate}</if>
+            <if test="decorationPrice != null  and decorationPrice != ''"> and decoration_price = #{decorationPrice}</if>
+            <if test="homeName != null  and homeName != ''"> and home_name like concat('%', #{homeName}, '%')</if>
+        </where>
+    </select>
+    
+    <select id="selectQuoteOrderById" parameterType="Long" resultMap="QuoteOrderResult">
+        <include refid="selectQuoteOrderVo"/>
+        where id = #{id}
+    </select>
+        
+    <insert id="insertQuoteOrder" parameterType="QuoteOrder" useGeneratedKeys="true" keyProperty="id">
+        insert into en_quote_order
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="userId != null">user_id,</if>
+            <if test="categoryId != null">category_id,</if>
+            <if test="productId != null and productId != ''">product_id,</if>
+            <if test="decorationDate != null">decoration_date,</if>
+            <if test="decorationPrice != null and decorationPrice != ''">decoration_price,</if>
+            <if test="unitSize != null">unit_size,</if>
+            <if test="homeName != null and homeName != ''">home_name,</if>
+            <if test="specialRequirements != null and specialRequirements != ''">special_requirements,</if>
+            <if test="createBy != null">create_by,</if>
+            <if test="createTime != null">create_time,</if>
+            <if test="updateBy != null">update_by,</if>
+            <if test="updateTime != null">update_time,</if>
+            <if test="delFlag != null">del_flag,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="userId != null">#{userId},</if>
+            <if test="categoryId != null">#{categoryId},</if>
+            <if test="productId != null and productId != ''">#{productId},</if>
+            <if test="decorationDate != null">#{decorationDate},</if>
+            <if test="decorationPrice != null and decorationPrice != ''">#{decorationPrice},</if>
+            <if test="unitSize != null">#{unitSize},</if>
+            <if test="homeName != null and homeName != ''">#{homeName},</if>
+            <if test="specialRequirements != null and specialRequirements != ''">#{specialRequirements},</if>
+            <if test="createBy != null">#{createBy},</if>
+            <if test="createTime != null">#{createTime},</if>
+            <if test="updateBy != null">#{updateBy},</if>
+            <if test="updateTime != null">#{updateTime},</if>
+            <if test="delFlag != null">#{delFlag},</if>
+         </trim>
+    </insert>
+
+    <update id="updateQuoteOrder" parameterType="QuoteOrder">
+        update en_quote_order
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="userId != null">user_id = #{userId},</if>
+            <if test="categoryId != null">category_id = #{categoryId},</if>
+            <if test="productId != null and productId != ''">product_id = #{productId},</if>
+            <if test="decorationDate != null">decoration_date = #{decorationDate},</if>
+            <if test="decorationPrice != null and decorationPrice != ''">decoration_price = #{decorationPrice},</if>
+            <if test="unitSize != null">unit_size = #{unitSize},</if>
+            <if test="homeName != null and homeName != ''">home_name = #{homeName},</if>
+            <if test="specialRequirements != null and specialRequirements != ''">special_requirements = #{specialRequirements},</if>
+            <if test="createBy != null">create_by = #{createBy},</if>
+            <if test="createTime != null">create_time = #{createTime},</if>
+            <if test="updateBy != null">update_by = #{updateBy},</if>
+            <if test="updateTime != null">update_time = #{updateTime},</if>
+            <if test="delFlag != null">del_flag = #{delFlag},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteQuoteOrderById" parameterType="Long">
+        delete from en_quote_order where id = #{id}
+    </delete>
+
+    <delete id="deleteQuoteOrderByIds" parameterType="String">
+        delete from en_quote_order where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
