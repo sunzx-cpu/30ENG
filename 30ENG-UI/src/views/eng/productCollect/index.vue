@@ -55,7 +55,7 @@
 
     <el-table v-loading="loading" :data="productCollectList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="主键id" align="center" prop="id" />
+      <el-table-column label="序号" type="index" width="55" align="center" />
       <el-table-column label="用户id" align="center" prop="userId" />
       <el-table-column label="产品id" align="center" prop="productId" />
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">

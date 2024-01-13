@@ -1,21 +1,8 @@
 <template>
   <div class="app-container">
     <el-form :model="queryParams" ref="queryForm" size="small" :inline="true" v-show="showSearch" label-width="68px">
-      <el-form-item label="分类id" prop="categoryId">
-        <el-input
-          v-model="queryParams.categoryId"
-          placeholder="请输入分类id"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
-      </el-form-item>
       <el-form-item label="标题" prop="title">
-        <el-input
-          v-model="queryParams.title"
-          placeholder="请输入标题"
-          clearable
-          @keyup.enter.native="handleQuery"
-        />
+        <el-input v-model="queryParams.title" placeholder="请输入标题" clearable @keyup.enter.native="handleQuery" />
       </el-form-item>
       <el-form-item>
         <el-button type="primary" icon="el-icon-search" size="mini" @click="handleQuery">搜索</el-button>
@@ -25,102 +12,69 @@
 
     <el-row :gutter="10" class="mb8">
       <el-col :span="1.5">
-        <el-button
-          type="primary"
-          plain
-          icon="el-icon-plus"
-          size="mini"
-          @click="handleAdd"
-          v-hasPermi="['eng:product:add']"
-        >新增</el-button>
+        <el-button type="primary" plain icon="el-icon-plus" size="mini" @click="handleAdd"
+          v-hasPermi="['eng:product:add']">新增</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="success"
-          plain
-          icon="el-icon-edit"
-          size="mini"
-          :disabled="single"
-          @click="handleUpdate"
-          v-hasPermi="['eng:product:edit']"
-        >修改</el-button>
+        <el-button type="success" plain icon="el-icon-edit" size="mini" :disabled="single" @click="handleUpdate"
+          v-hasPermi="['eng:product:edit']">修改</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="danger"
-          plain
-          icon="el-icon-delete"
-          size="mini"
-          :disabled="multiple"
-          @click="handleDelete"
-          v-hasPermi="['eng:product:remove']"
-        >删除</el-button>
+        <el-button type="danger" plain icon="el-icon-delete" size="mini" :disabled="multiple" @click="handleDelete"
+          v-hasPermi="['eng:product:remove']">删除</el-button>
       </el-col>
       <el-col :span="1.5">
-        <el-button
-          type="warning"
-          plain
-          icon="el-icon-download"
-          size="mini"
-          @click="handleExport"
-          v-hasPermi="['eng:product:export']"
-        >导出</el-button>
+        <el-button type="warning" plain icon="el-icon-download" size="mini" @click="handleExport"
+          v-hasPermi="['eng:product:export']">导出</el-button>
       </el-col>
       <right-toolbar :showSearch.sync="showSearch" @queryTable="getList"></right-toolbar>
     </el-row>
 
     <el-table v-loading="loading" :data="productList" @selection-change="handleSelectionChange">
       <el-table-column type="selection" width="55" align="center" />
-      <el-table-column label="主键id" align="center" prop="id" />
-      <el-table-column label="分类id" align="center" prop="categoryId" />
+      <el-table-column label="序号" type="index" width="55" align="center" />
+      <el-table-column label="分类名称" align="center" prop="categoryName" />
       <el-table-column label="标题" align="center" prop="title" />
       <el-table-column label="副标题" align="center" prop="subtitle" />
       <el-table-column label="简介" align="center" prop="intro" />
-      <el-table-column label="详情" align="center" prop="detail" />
+      <el-table-column label="详情" align="center" prop="detail" show-overflow-tooltip="" />
       <el-table-column label="封面" align="center" prop="cover" width="100">
         <template slot-scope="scope">
-          <image-preview :src="scope.row.cover" :width="50" :height="50"/>
+          <image-preview :src="scope.row.cover" :width="50" :height="50" />
         </template>
       </el-table-column>
       <el-table-column label="尺寸" align="center" prop="size" />
       <el-table-column label="是否首页展示" align="center" prop="showIndex">
         <template slot-scope="scope">
-          <dict-tag :options="dict.type.show_index" :value="scope.row.showIndex"/>
+          <dict-tag :options="dict.type.show_index" :value="scope.row.showIndex" />
+        </template>
+      </el-table-column>
+      <el-table-column label="是否推荐" align="center" prop="showRecommend">
+        <template slot-scope="scope">
+          <dict-tag :options="dict.type.show_recommend" :value="scope.row.showRecommend" />
         </template>
       </el-table-column>
       <el-table-column label="操作" align="center" class-name="small-padding fixed-width">
         <template slot-scope="scope">
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-edit"
-            @click="handleUpdate(scope.row)"
-            v-hasPermi="['eng:product:edit']"
-          >修改</el-button>
-          <el-button
-            size="mini"
-            type="text"
-            icon="el-icon-delete"
-            @click="handleDelete(scope.row)"
-            v-hasPermi="['eng:product:remove']"
-          >删除</el-button>
+          <el-button size="mini" type="text" icon="el-icon-edit" @click="handleUpdate(scope.row)"
+            v-hasPermi="['eng:product:edit']">修改</el-button>
+          <el-button size="mini" type="text" icon="el-icon-delete" @click="handleDelete(scope.row)"
+            v-hasPermi="['eng:product:remove']">删除</el-button>
         </template>
       </el-table-column>
     </el-table>
-    
-    <pagination
-      v-show="total>0"
-      :total="total"
-      :page.sync="queryParams.pageNum"
-      :limit.sync="queryParams.pageSize"
-      @pagination="getList"
-    />
+
+    <pagination v-show="total > 0" :total="total" :page.sync="queryParams.pageNum" :limit.sync="queryParams.pageSize"
+      @pagination="getList" />
 
     <!-- 添加或修改产品对话框 -->
-    <el-dialog :title="title" :visible.sync="open" width="500px" append-to-body>
-      <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-        <el-form-item label="分类id" prop="categoryId">
-          <el-input v-model="form.categoryId" placeholder="请输入分类id" />
+    <el-dialog :title="title" :visible.sync="open" width="600px" append-to-body>
+      <el-form ref="form" :model="form" :rules="rules" label-width="120px">
+        <el-form-item label="分类" prop="categoryId">
+          <el-select v-model="form.categoryId" placeholder="请选择分类" clearable style="width: 200px">
+            <el-option v-for="category in categoryList" :key="category.id" :label="category.name"
+              :value="category.id" />
+          </el-select>
         </el-form-item>
         <el-form-item label="标题" prop="title">
           <el-input v-model="form.title" placeholder="请输入标题" />
@@ -131,22 +85,25 @@
         <el-form-item label="简介" prop="intro">
           <el-input v-model="form.intro" type="textarea" placeholder="请输入内容" />
         </el-form-item>
-        <el-form-item label="详情">
-          <editor v-model="form.detail" :min-height="192"/>
+        <el-form-item label="详情" prop="detail">
+          <editor v-model="form.detail" :min-height="192" />
         </el-form-item>
         <el-form-item label="封面" prop="cover">
-          <image-upload v-model="form.cover"/>
+          <image-upload v-model="form.cover" :limit="1" />
         </el-form-item>
         <el-form-item label="尺寸" prop="size">
           <el-input v-model="form.size" placeholder="请输入尺寸" />
         </el-form-item>
         <el-form-item label="是否首页展示" prop="showIndex">
           <el-radio-group v-model="form.showIndex">
-            <el-radio
-              v-for="dict in dict.type.show_index"
-              :key="dict.value"
-              :label="dict.value"
-            >{{dict.label}}</el-radio>
+            <el-radio v-for="dict in dict.type.show_index" :key="dict.value" :label="dict.value">{{ dict.label
+            }}</el-radio>
+          </el-radio-group>
+        </el-form-item>
+        <el-form-item label="是否推荐" prop="showRecommend">
+          <el-radio-group v-model="form.showRecommend">
+            <el-radio v-for="dict in dict.type.show_recommend" :key="dict.value" :label="dict.value">{{ dict.label
+            }}</el-radio>
           </el-radio-group>
         </el-form-item>
       </el-form>
@@ -160,10 +117,11 @@
 
 <script>
 import { listProduct, getProduct, delProduct, addProduct, updateProduct } from "@/api/eng/product";
+import { listCategory } from "@/api/eng/category";
 
 export default {
   name: "Product",
-  dicts: ['show_index'],
+  dicts: ['show_index', 'show_recommend'],
   data() {
     return {
       // 遮罩层
@@ -180,6 +138,7 @@ export default {
       total: 0,
       // 产品表格数据
       productList: [],
+      categoryList: [],
       // 弹出层标题
       title: "",
       // 是否显示弹出层
@@ -219,11 +178,15 @@ export default {
         showIndex: [
           { required: true, message: "是否首页展示不能为空", trigger: "change" }
         ],
+        showRecommend: [
+          { required: true, message: "是否推荐不能为空", trigger: "change" }
+        ],
       }
     };
   },
   created() {
     this.getList();
+    this.getCategoryList()
   },
   methods: {
     /** 查询产品列表 */
@@ -233,6 +196,15 @@ export default {
         this.productList = response.rows;
         this.total = response.total;
         this.loading = false;
+      });
+    },
+    /** 查询产品分类列表 */
+    getCategoryList() {
+      listCategory({
+        pageNum: 1,
+        pageSize: 100
+      }).then(response => {
+        this.categoryList = response.rows;
       });
     },
     // 取消按钮
@@ -273,7 +245,7 @@ export default {
     // 多选框选中数据
     handleSelectionChange(selection) {
       this.ids = selection.map(item => item.id)
-      this.single = selection.length!==1
+      this.single = selection.length !== 1
       this.multiple = !selection.length
     },
     /** 新增按钮操作 */
@@ -315,12 +287,12 @@ export default {
     /** 删除按钮操作 */
     handleDelete(row) {
       const ids = row.id || this.ids;
-      this.$modal.confirm('是否确认删除产品编号为"' + ids + '"的数据项？').then(function() {
+      this.$modal.confirm('是否确认删除产品编号为"' + ids + '"的数据项？').then(function () {
         return delProduct(ids);
       }).then(() => {
         this.getList();
         this.$modal.msgSuccess("删除成功");
-      }).catch(() => {});
+      }).catch(() => { });
     },
     /** 导出按钮操作 */
     handleExport() {

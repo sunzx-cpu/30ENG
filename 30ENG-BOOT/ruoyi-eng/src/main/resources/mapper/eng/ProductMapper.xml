@@ -19,10 +19,11 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="updateBy"    column="update_by"    />
         <result property="updateTime"    column="update_time"    />
         <result property="delFlag"    column="del_flag"    />
+        <result property="showRecommend"    column="show_recommend"    />
     </resultMap>
 
     <sql id="selectProductVo">
-        select id, category_id, title, subtitle, intro, detail, cover, size, show_index, create_by, create_time, update_by, update_time, del_flag from en_product
+        select id, category_id, title, subtitle, intro, detail, cover, size, show_index, create_by, create_time, update_by, update_time, del_flag, show_recommend from en_product
     </sql>
 
     <select id="selectProductList" parameterType="Product" resultMap="ProductResult">
@@ -54,6 +55,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateBy != null">update_by,</if>
             <if test="updateTime != null">update_time,</if>
             <if test="delFlag != null">del_flag,</if>
+            <if test="showRecommend != null and showRecommend != ''">show_recommend,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="categoryId != null">#{categoryId},</if>
@@ -69,6 +71,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateBy != null">#{updateBy},</if>
             <if test="updateTime != null">#{updateTime},</if>
             <if test="delFlag != null">#{delFlag},</if>
+            <if test="showRecommend != null and showRecommend != ''">#{showRecommend},</if>
          </trim>
     </insert>
 
@@ -88,6 +91,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="updateBy != null">update_by = #{updateBy},</if>
             <if test="updateTime != null">update_time = #{updateTime},</if>
             <if test="delFlag != null">del_flag = #{delFlag},</if>
+            <if test="showRecommend != null and showRecommend != ''">show_recommend = #{showRecommend},</if>
         </trim>
         where id = #{id}
     </update>
