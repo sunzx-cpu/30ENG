@@ -31,6 +31,8 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <where>  
             <if test="categoryId != null "> and category_id = #{categoryId}</if>
             <if test="title != null  and title != ''"> and title = #{title}</if>
+            <if test="showIndex != null  and showIndex != ''"> and show_index  = #{showIndex}</if>
+            <if test="showRecommend != null  and showRecommend != ''"> and show_recommend  = #{showRecommend}</if>
         </where>
     </select>
     

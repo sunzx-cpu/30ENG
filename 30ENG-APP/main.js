@@ -1,12 +1,15 @@
 import Vue from 'vue'
 import App from './App'
-import store from './store' // store
+// import store from './store' // store
 import plugins from './plugins' // plugins
 import './permission' // permission
 Vue.use(plugins)
 
+import tmVuetify from "./tm-vuetify";
+Vue.use(tmVuetify)
+
 Vue.config.productionTip = false
-Vue.prototype.$store = store
+// Vue.prototype.$store = store
 
 App.mpType = 'app'
 

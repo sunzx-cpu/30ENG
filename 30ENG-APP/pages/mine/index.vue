@@ -1,198 +1,120 @@
 <template>
-  <view class="mine-container" :style="{height: `${windowHeight}px`}">
-    <!--顶部个人信息栏-->
-    <view class="header-section">
-      <view class="flex padding justify-between">
-        <view class="flex align-center">
-          <view v-if="!avatar" class="cu-avatar xl round bg-white">
-            <view class="iconfont icon-people text-gray icon"></view>
-          </view>
-          <image v-if="avatar" @click="handleToAvatar" :src="avatar" class="cu-avatar xl round" mode="widthFix">
-          </image>
-          <view v-if="!name" @click="handleToLogin" class="login-tip">
-            点击登录
-          </view>
-          <view v-if="name" @click="handleToInfo" class="user-info">
-            <view class="u_title">
-              用户名：{{ name }}
-            </view>
-          </view>
-        </view>
-        <view @click="handleToInfo" class="flex align-center">
-          <text>个人信息</text>
-          <view class="iconfont icon-right"></view>
-        </view>
-      </view>
-    </view>
-
-    <view class="content-section">
-      <view class="mine-actions grid col-4 text-center">
-        <view class="action-item" @click="handleJiaoLiuQun">
-          <view class="iconfont icon-friendfill text-pink icon"></view>
-          <text class="text">交流群</text>
-        </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-service text-blue icon"></view>
-          <text class="text">在线客服</text>
-        </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-community text-mauve icon"></view>
-          <text class="text">反馈社区</text>
-        </view>
-        <view class="action-item" @click="handleBuilding">
-          <view class="iconfont icon-dianzan text-green icon"></view>
-          <text class="text">点赞我们</text>
-        </view>
-      </view>
-
-      <view class="menu-list">
-        <view class="list-cell list-cell-arrow" @click="handleToEditInfo">
-          <view class="menu-item-box">
-            <view class="iconfont icon-user menu-icon"></view>
-            <view>编辑资料</view>
-          </view>
-        </view>
-        <view class="list-cell list-cell-arrow" @click="handleHelp">
-          <view class="menu-item-box">
-            <view class="iconfont icon-help menu-icon"></view>
-            <view>常见问题</view>
-          </view>
-        </view>
-        <view class="list-cell list-cell-arrow" @click="handleAbout">
-          <view class="menu-item-box">
-            <view class="iconfont icon-aixin menu-icon"></view>
-            <view>关于我们</view>
-          </view>
-        </view>
-        <view class="list-cell list-cell-arrow" @click="handleToSetting">
-          <view class="menu-item-box">
-            <view class="iconfont icon-setting menu-icon"></view>
-            <view>应用设置</view>
-          </view>
-        </view>
-      </view>
-
-    </view>
-  </view>
+	<view>
+		<menubar ref="menubar" />
+		<view>
+			<view class="mine-map">
+				<tm-images src="../static/images/map.png"></></tm-images>
+			</view>
+			<view class="mine-contact">
+				<view class="margin-left-lg margin-right-lg padding-top-lg">
+					<text class="mine-contact-text">FREQUENTLY ASKED QUESTIONS CONTACT US</text>
+				</view>
+				<view class="margin-left-lg margin-right-lg margin-top-lg flex">
+					<tm-icons :size="45" name="../../static/images/phone.png" @click="openLeftMenu"></tm-icons>
+					<text class="margin-left-sm">電話/ Whatsapp: {{companyInfo.phone}}</text>
+				</view>
+				<view class="margin-left-lg margin-right-lg margin-top-lg flex">
+					<tm-icons :size="45" name="../../static/images/email.png" @click="openLeftMenu"></tm-icons>
+					<text class="margin-left-sm">電郵: {{companyInfo.email}}</text>
+				</view>
+				<view class="margin-left-lg margin-right-lg margin-top-lg flex">
+					<tm-icons :size="45" name="../../static/images/businessHours.png" @click="openLeftMenu"></tm-icons>
+					<text class="margin-left-sm">營業時間: {{companyInfo.businessHours}}</text>
+				</view>
+				<view class="margin-left-lg margin-right-lg margin-top-lg padding-bottom-lg flex">
+					<tm-icons :size="45" name="../../static/images/address.png" @click="openLeftMenu"></tm-icons>
+					<text class="margin-left-sm">地址: {{companyInfo.address}}</text>
+				</view>
+			</view>
+			<view class="mine-send">
+				<view class="margin-left margin-bottom-sm mine-send-title">
+					<text>SEND US AN EMAIL</text>
+				</view>
+				<view>
+					<tm-input :border-bottom="false" :vertical="true" title="First Name"
+						border-color="grey-lighten-1" :round="10" :height="50" placeholder=""></tm-input>
+				</view>
+				<view>
+					<tm-input :border-bottom="false" :vertical="true" title="Last Name"
+						border-color="grey-lighten-1" :round="10" :height="50" placeholder=""></tm-input>
+				</view>
+				<view>
+					<tm-input :border-bottom="false" :vertical="true" title="Email"
+						border-color="grey-lighten-1" :round="10" :height="50" placeholder=""></tm-input>
+				</view>
+				<view>
+					<tm-input input-type="textarea" :border-bottom="false" :vertical="true" title="Your Message"
+						border-color="grey-lighten-1" :round="6" :height="220" placeholder=""></tm-input>
+				</view>
+				<view class="margin-left-lg margin-right-lg margin-top-lg">
+					<tm-button size="n" :width="240" :height="70" @click="sendEmail">提交</tm-button>
+				</view>
+			</view>
+		</view>
+		<tabbar />
+	</view>
 </template>
 
 <script>
-  import storage from '@/utils/storage'
-  
-  export default {
-    data() {
-      return {
-        name: this.$store.state.user.name,
-        version: getApp().globalData.config.appInfo.version
-      }
-    },
-    computed: {
-      avatar() {
-        return this.$store.state.user.avatar
-      },
-      windowHeight() {
-        return uni.getSystemInfoSync().windowHeight - 50
-      }
-    },
-    methods: {
-      handleToInfo() {
-        this.$tab.navigateTo('/pages/mine/info/index')
-      },
-      handleToEditInfo() {
-        this.$tab.navigateTo('/pages/mine/info/edit')
-      },
-      handleToSetting() {
-        this.$tab.navigateTo('/pages/mine/setting/index')
-      },
-      handleToLogin() {
-        this.$tab.reLaunch('/pages/login')
-      },
-      handleToAvatar() {
-        this.$tab.navigateTo('/pages/mine/avatar/index')
-      },
-      handleLogout() {
-        this.$modal.confirm('确定注销并退出系统吗？').then(() => {
-          this.$store.dispatch('LogOut').then(() => {
-            this.$tab.reLaunch('/pages/index')
-          })
-        })
-      },
-      handleHelp() {
-        this.$tab.navigateTo('/pages/mine/help/index')
-      },
-      handleAbout() {
-        this.$tab.navigateTo('/pages/mine/about/index')
-      },
-      handleJiaoLiuQun() {
-        this.$modal.showToast('QQ群：①133713780、②146013835')
-      },
-      handleBuilding() {
-        this.$modal.showToast('模块建设中~')
-      }
-    }
-  }
+	import menubar from '@/components/menubar'
+	import tabbar from '@/components/tabbar'
+	import * as api from '@/api/api.js'
+	import config from '@/config'
+
+	export default {
+		components: {
+			menubar,
+			tabbar
+		},
+		data() {
+			return {
+				companyInfo: {},
+				listMargin: [0, 32],
+				listFontSize: 28,
+			}
+		},
+		mounted() {
+			this.getCompanyInfo()
+		},
+		methods: {
+			// 查询公司信息
+			getCompanyInfo() {
+				api.getCompanyConfig().then(res => {
+					this.companyInfo = res.data
+					this.companyInfo.logo = config.baseUrl + res.data.logo
+					this.companyInfo.cover = config.baseUrl + res.data.cover
+				})
+			},
+			// 留言
+			sendEmail() {
+				
+			}
+		}
+	}
 </script>
 
 <style lang="scss">
-  page {
-    background-color: #f5f6f7;
-  }
+	.mine-map {
+		margin: 20rpx;
+	}
 
-  .mine-container {
-    width: 100%;
-    height: 100%;
+	.mine-contact {
+		background-color: #EDE8E8;
+		width: 100%;
+		padding: 0 25rpx;
 
+		.mine-contact-text {
+			font-size: 18px;
+			font-weight: 300;
+		}
+	}
 
-    .header-section {
-      padding: 15px 15px 45px 15px;
-      background-color: #3c96f3;
-      color: white;
+	.mine-send {
+		margin: 35rpx;
 
-      .login-tip {
-        font-size: 18px;
-        margin-left: 10px;
-      }
-
-      .cu-avatar {
-        border: 2px solid #eaeaea;
-
-        .icon {
-          font-size: 40px;
-        }
-      }
-
-      .user-info {
-        margin-left: 15px;
-
-        .u_title {
-          font-size: 18px;
-          line-height: 30px;
-        }
-      }
-    }
-
-    .content-section {
-      position: relative;
-      top: -50px;
-
-      .mine-actions {
-        margin: 15px 15px;
-        padding: 20px 0px;
-        border-radius: 8px;
-        background-color: white;
-
-        .action-item {
-          .icon {
-            font-size: 28px;
-          }
-
-          .text {
-            display: block;
-            font-size: 13px;
-            margin: 8px 0px;
-          }
-        }
-      }
-    }
-  }
+		.mine-send-title {
+			font-size: 13px;
+			font-weight: bold;
+		}
+	}
 </style>
