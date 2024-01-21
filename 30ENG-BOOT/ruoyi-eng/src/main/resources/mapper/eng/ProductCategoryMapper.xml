@@ -9,6 +9,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <result property="name"    column="name"    />
         <result property="cover"    column="cover"    />
         <result property="showIndex"    column="show_index"    />
+        <result property="icon"    column="icon"    />
         <result property="createBy"    column="create_by"    />
         <result property="createTime"    column="create_time"    />
         <result property="updateBy"    column="update_by"    />
@@ -16,7 +17,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     </resultMap>
 
     <sql id="selectProductCategoryVo">
-        select id, name, cover, show_index, create_by, create_time, update_by, update_time from en_product_category
+        select id, name, cover, show_index, icon, create_by, create_time, update_by, update_time from en_product_category
     </sql>
 
     <select id="selectProductCategoryList" parameterType="ProductCategory" resultMap="ProductCategoryResult">
@@ -38,6 +39,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null and name != ''">name,</if>
             <if test="cover != null and cover != ''">cover,</if>
             <if test="showIndex != null and showIndex != ''">show_index,</if>
+            <if test="icon != null and icon != ''">icon,</if>
             <if test="createBy != null">create_by,</if>
             <if test="createTime != null">create_time,</if>
             <if test="updateBy != null">update_by,</if>
@@ -47,6 +49,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null and name != ''">#{name},</if>
             <if test="cover != null and cover != ''">#{cover},</if>
             <if test="showIndex != null and showIndex != ''">#{showIndex},</if>
+            <if test="icon != null and icon != ''">#{icon},</if>
             <if test="createBy != null">#{createBy},</if>
             <if test="createTime != null">#{createTime},</if>
             <if test="updateBy != null">#{updateBy},</if>
@@ -60,6 +63,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="name != null and name != ''">name = #{name},</if>
             <if test="cover != null and cover != ''">cover = #{cover},</if>
             <if test="showIndex != null and showIndex != ''">show_index = #{showIndex},</if>
+            <if test="icon != null and icon != ''">icon = #{icon},</if>
             <if test="createBy != null">create_by = #{createBy},</if>
             <if test="createTime != null">create_time = #{createTime},</if>
             <if test="updateBy != null">update_by = #{updateBy},</if>

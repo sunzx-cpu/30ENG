@@ -1,16 +1,16 @@
 <template>
 	<view>
-		<tm-bottomnavigation icon-color-grey="grey" bg-theme="black" position="bottom"
-			icon-color="white"
+		<tm-bottomnavigation icon-color-grey="grey" bg-theme="black" position="bottom" icon-color="white"
 			:list="tabList"></tm-bottomnavigation>
 	</view>
 </template>
 
 <script>
 	export default {
-		name:"tabbar",
+		name: "tabbar",
 		data() {
 			return {
+				activeIndex: 0,
 				tabList: [{
 						iconSize: 36,
 						icon: 'icon-home',
@@ -33,10 +33,15 @@
 						iconSize: 36,
 						icon: 'icon-user',
 						value: 'Profile',
-						path: "/pages/mine/index"
+						path: "/pages/contact/index"
 					}
 				],
 			};
+		},
+		methods: {
+			init(index) {
+				this.activeIndex = index
+			}
 		}
 	}
 </script>

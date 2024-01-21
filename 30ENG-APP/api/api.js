@@ -26,3 +26,29 @@ export function getProductList(data) {
 	params: data
   })
 }
+
+// 查询产品详情
+export function getProductInfo(id) {
+  return request({
+    url: '/eng/product/' + id,
+    method: 'get'
+  })
+}
+
+// 加入收藏
+export function addCollect(data) {
+  return request({
+    url: '/eng/productCollect/addCollect',
+    method: 'post',
+	data: data
+  })
+}
+
+// 取消收藏
+export function cancelCollect(data) {
+  return request({
+    url: '/eng/productCollect/cancelCollect',
+    method: 'post',
+	data: data
+  })
+}

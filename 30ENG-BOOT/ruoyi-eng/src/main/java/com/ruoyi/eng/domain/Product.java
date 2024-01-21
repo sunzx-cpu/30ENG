@@ -1,6 +1,7 @@
 package com.ruoyi.eng.domain;
 
 import com.baomidou.mybatisplus.annotation.TableField;
+import com.baomidou.mybatisplus.annotation.TableName;
 import com.ruoyi.common.annotation.Excel;
 import com.ruoyi.common.core.domain.BaseEntity;
 import lombok.Data;
@@ -14,6 +15,7 @@ import lombok.EqualsAndHashCode;
  */
 @EqualsAndHashCode(callSuper = true)
 @Data
+@TableName("en_product")
 public class Product extends BaseEntity
 {
     private static final long serialVersionUID = 1L;
@@ -61,4 +63,11 @@ public class Product extends BaseEntity
 
     /** 删除标志（0代表存在 2代表删除） */
     private String delFlag;
+
+    @TableField(exist = false)
+    private Long userId;
+
+    @TableField(exist = false)
+    private Boolean collect;
+
 }

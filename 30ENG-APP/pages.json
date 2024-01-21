@@ -23,19 +23,36 @@
 		}, {
 			"path": "pages/case/index",
 			"style": {
-				"navigationBarTitleText": "案例"
+				"navigationBarTitleText": "案例",
+				"navigationStyle": "custom"
 			}
 		}, {
-			"path": "pages/mine/index",
+			"path": "pages/about/index",
 			"style": {
-				"navigationBarTitleText": "我的"
+				"navigationBarTitleText": "關於我們",
+				"enablePullDownRefresh": false
 			}
 		},
 		{
 			"path": "pages/quote/index",
 			"style": {
 				"navigationBarTitleText": "報價",
+				"navigationStyle": "custom"
+			}
+		},
+		{
+			"path" : "pages/case/details",
+			"style" : 
+			{
+				"navigationBarTitleText" : "案例詳情",
 				"enablePullDownRefresh": false
+			}
+		},
+		{
+			"path": "pages/contact/index",
+			"style": {
+				"navigationBarTitleText": "聯絡我們",
+				"navigationStyle": "custom"
 			}
 		}
 	],
@@ -54,16 +71,13 @@
 			"pagePath": "pages/quote/index",
 			"text": "報價"
 		}, {
-			"pagePath": "pages/mine/index",
+			"pagePath": "pages/contact/index",
 			"text": "Profile"
 		}]
 	},
 	"globalStyle": {
 		"navigationBarTextStyle": "black",
 		"navigationBarTitleText": "30ENG",
-		"navigationBarBackgroundColor": "#FFFFFF",
-		"app-plus": {
-			"titleNView": false // 取消原生tab导航栏 
-		}
+		"navigationBarBackgroundColor": "#FFFFFF"
 	}
 }

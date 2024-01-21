@@ -7,7 +7,7 @@
 
 	export default {
 		onLaunch: function() {
-			uni.hideTabBar()
+			// uni.hideTabBar()
 			this.initApp()
 		},
 		methods: {

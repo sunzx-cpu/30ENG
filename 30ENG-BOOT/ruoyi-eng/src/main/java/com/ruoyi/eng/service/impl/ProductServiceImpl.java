@@ -1,10 +1,13 @@
 package com.ruoyi.eng.service.impl;
 
 import cn.hutool.core.collection.CollectionUtil;
+import com.baomidou.mybatisplus.core.conditions.query.QueryWrapper;
 import com.baomidou.mybatisplus.extension.service.impl.ServiceImpl;
 import com.ruoyi.common.utils.DateUtils;
 import com.ruoyi.eng.domain.Product;
 import com.ruoyi.eng.domain.ProductCategory;
+import com.ruoyi.eng.domain.ProductCollect;
+import com.ruoyi.eng.mapper.ProductCollectMapper;
 import com.ruoyi.eng.mapper.ProductMapper;
 import com.ruoyi.eng.service.IProductCategoryService;
 import com.ruoyi.eng.service.IProductService;
@@ -25,6 +28,8 @@ public class ProductServiceImpl extends ServiceImpl<ProductMapper, Product> impl
     private ProductMapper productMapper;
     @Autowired
     private IProductCategoryService productCategoryService;
+    @Autowired
+    private ProductCollectMapper productCollectMapper;
 
     /**
      * 查询产品
@@ -52,6 +57,13 @@ public class ProductServiceImpl extends ServiceImpl<ProductMapper, Product> impl
                 if (productCategory != null) {
                     item.setCategoryName(productCategory.getName());
                 }
+                // 查询是否收藏
+                ProductCollect productCollect = productCollectMapper.selectOne(new QueryWrapper<ProductCollect>()
+                        .eq("user_id", product.getUserId())
+                        .eq("product_id", item.getId())
+                        .eq("del_flag", "0")
+                        .last("limit 1"));
+                item.setCollect(productCollect != null);
             });
         }
         return productList;

@@ -34,6 +34,7 @@ public class ProductController extends BaseController {
     @GetMapping("/list")
     public TableDataInfo list(Product product) {
         startPage();
+        product.setUserId(getUserId());
         List<Product> list = productService.selectProductList(product);
         return getDataTable(list);
     }

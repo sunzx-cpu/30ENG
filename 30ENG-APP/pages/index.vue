@@ -1,5 +1,5 @@
 <template>
-	<view>
+	<view class="main">
 		<menubar ref="menubar" />
 		<view class="content">
 			<tm-images :src="companyInfo.cover"></tm-images>
@@ -85,11 +85,7 @@
 <script>
 	import menubar from '@/components/menubar'
 	import tabbar from '@/components/tabbar'
-	import {
-		getCompanyConfig,
-		getCategoryList,
-		getProductList
-	} from '@/api/api.js'
+	import * as api from '@/api/api.js'
 	import config from '@/config'
 
 	export default {
@@ -114,7 +110,7 @@
 		methods: {
 			// 查询公司信息
 			getCompanyInfo() {
-				getCompanyConfig().then(res => {
+				api.getCompanyConfig().then(res => {
 					this.companyInfo = res.data
 					this.companyInfo.logo = config.baseUrl + res.data.logo
 					this.companyInfo.cover = config.baseUrl + res.data.cover
@@ -122,7 +118,7 @@
 			},
 			// 查询首页分类
 			getCategoryList() {
-				getCategoryList({
+				api.getCategoryList({
 					pageNum: 1,
 					pageSize: 6,
 					showIndex: "1"
@@ -135,7 +131,7 @@
 			},
 			// 查询首页产品列表
 			getProductList() {
-				getProductList({
+				api.getProductList({
 					pageNum: 1,
 					pageSize: 6,
 					showIndex: "1"
@@ -151,8 +147,10 @@
 </script>
 
 <style lang="scss" scoped>
-	.content {
+	.main {
 		width: 100%;
+	}
+	.content {
 
 		.c-block {
 			height: 50rpx;
@@ -177,11 +175,12 @@
 			position: absolute;
 			z-index: 0;
 			height: 827px;
-			width: 1292px;
+			width: 600px;
 			margin-top: 50px;
-			left: -540px;
+			left: -100px;
 			background-color: #E1DEDE;
 			transform: rotate(348deg);
+			overflow: hidden;
 		}
 
 		.c-topview {

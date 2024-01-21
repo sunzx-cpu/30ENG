@@ -1,6 +1,6 @@
 <template>
 	<view>
-		<tm-menubars title="" :showback="false" color="white">
+		<tm-menubars title="" :showback="false" color="white" :auto-selected="false">
 			<template v-slot:left="data">
 				<view class="left-menu">
 					<tm-icons :size="48" name="icon-menu" @click="openLeftMenu"></tm-icons>
@@ -11,7 +11,7 @@
 			</template>
 			<template v-slot:right>
 				<view class="right-menu">
-					<tm-icons :size="34" name="icon-shoppingcart"></tm-icons>
+					<tm-icons :size="34" name="icon-shoppingcart" @click="openRightMenu"></tm-icons>
 				</view>
 			</template>
 		</tm-menubars>
@@ -29,9 +29,9 @@
 					<tm-divider></tm-divider>
 				</view>
 				<view>
-					<tm-listitem v-for="item in listItem" class-style="listitem-text" :title="item.title"
-						:left-icon="item.leftIcon" show-left-icon left-icon-color="green" :margin="listMargin"
-						:shadow="0" right-icon="" :font-size="listFontSize" :open-type="item.openType" :url="item.url"
+					<tm-listitem v-for="(item, index) in listItem" :key="index" class-style="listitem-text"
+						:title="item.title" :left-icon="item.leftIcon" show-left-icon left-icon-color="green"
+						:margin="listMargin" :shadow="0" right-icon="" :font-size="listFontSize"
 						@click="clickListItem(item)"></tm-listitem>
 				</view>
 				<view class="margin-left-lg margin-right-lg margin-top-lg">
@@ -43,9 +43,7 @@
 </template>
 
 <script>
-	import {
-		getCompanyConfig
-	} from '@/api/api.js'
+	import * as api from '@/api/api.js'
 	import config from '@/config'
 
 	export default {
@@ -58,28 +56,18 @@
 				listItem: [{
 					title: "關於我們",
 					leftIcon: "icon-info-circle-fill",
-					openType: "switchTab",
-					url: "/pages/mine/index"
-				}, {
-					title: "地板介紹",
-					leftIcon: "icon-layergroup-fill",
-					openType: "",
-					url: ""
-				}, {
-					title: "無土植物綠化系統",
-					leftIcon: "icon-aligncenter-fill",
-					openType: "",
-					url: ""
+					path: "/pages/about/index",
+					type: "navigateTo"
 				}, {
 					title: "產品",
 					leftIcon: "icon-box-fill",
-					openType: "",
-					url: ""
+					path: "/pages/case/index",
+					type: "switchTab"
 				}, {
 					title: "聯絡我們",
 					leftIcon: "icon-user-group-fill",
-					openType: "switchTab",
-					url: "/pages/mine/index"
+					path: "/pages/contact/index",
+					type: "switchTab"
 				}],
 				listMargin: [0, 32],
 				listFontSize: 28,
@@ -87,17 +75,44 @@
 		},
 		mounted() {
 			this.getCompanyInfo()
+			this.getCategoryList()
 		},
 		methods: {
 			// 查询公司信息
 			getCompanyInfo() {
-				getCompanyConfig().then(res => {
+				api.getCompanyConfig().then(res => {
 					this.companyInfo = res.data
 					this.companyInfo.logo = config.baseUrl + res.data.logo
 				})
 			},
+			// 查询分类
+			getCategoryList() {
+				api.getCategoryList({
+					pageNum: 1,
+					pageSize: 100,
+				}).then(res => {
+					let categoryOptions = res.rows
+					let items = []
+					categoryOptions.forEach(item => {
+						let category = {
+							title: item.name,
+							leftIcon: item.icon,
+							path: "/pages/case/index",
+							type: "switchTab",
+							value: item.id
+						}
+						items.push(category)
+					})
+					this.listItem.splice(1, 0, ...items)
+				})
+			},
 			openLeftMenu() {
 				this.showLeftMenu = true
+			},
+			openRightMenu() {
+				uni.switchTab({
+					url: "/pages/quote/index"
+				});
 			},
 			handleLogout() {
 				this.$modal.confirm('確定註銷並退出系統嗎？').then(() => {
@@ -106,9 +121,23 @@
 					})
 				})
 			},
-			clickListItem(listItem) {
+			clickListItem(item) {
+				if (item.type === 'switchTab') {
+					if (item.value) {
+						getApp().globalData.categoryId = item.value
+						this.$emit("changeCategory", item.value)
+					}
+					uni.switchTab({
+						url: item.path
+					});
+				}
+				if (item.type === 'navigateTo') {
+					uni.navigateTo({
+						url: item.path
+					})
+				}
 				this.showLeftMenu = false
-			}
+			},
 		}
 	}
 </script>

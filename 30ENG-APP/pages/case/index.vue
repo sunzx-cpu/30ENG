@@ -1,34 +1,32 @@
 <template>
-	<view>
-		<menubar ref="menubar" />
-		<z-paging ref="paging" v-model="productList" use-page-scroll show-loading-more-when-reload
-			@query="getProductList">
-			<view class="case-text text-center">
-				<text class="text-bold">案例</text>
-			</view>
-			<view class="case-card">
-				<tm-card v-for="item in productList" :key="item.id" :action-border="false" :titleBorder="false"
-					:shadow="7">
-					<template v-slot:content="{ text }">
-						<view>
-							<tm-images :previmage="false" model="widthFix" :height="350" :src="item.cover"></tm-images>
-							<view class="text-right mt-20">
-								<tm-icons :size="30" color="grey" name="icon-like" @click="collectProdtct"></tm-icons>
-							</view>
-							<view class="text-center mt-20 text-bold" style="font-size: 12px;">
-								<text>{{ item.size }}</text>
-								<text class="margin-left font-13">{{ item.title }}</text>
-							</view>
-							<view class="text-center mt-20 margin-bottom">
-								<text>{{item.subtitle}}</text>
-							</view>
+	<z-paging ref="paging" v-model="productList" use-page-scroll @query="getProductList">
+		<menubar ref="menubar" @changeCategory="handleCategoryEvent" />
+		<view class="case-text text-center">
+			<text class="text-bold">案例</text>
+		</view>
+		<view class="case-card">
+			<tm-card v-for="item in productList" :key="item.id" :action-border="false" :titleBorder="false" :shadow="7"
+				@click="toDetails(item)">
+				<template v-slot:content="{ text }">
+					<view>
+						<tm-images :previmage="false" model="widthFix" :height="350" :src="item.cover"></tm-images>
+						<view class="text-right mt-20" @click.stop="collectProdtct(item)">
+							<tm-icons :size="30" :color="item.collect ? 'yellow' : 'grey'"
+								:name="item.collect ? 'icon-heart-fill' : 'icon-like'"></tm-icons>
 						</view>
-					</template>
-				</tm-card>
-			</view>
-		</z-paging>
+						<view class="text-center mt-20 text-bold" style="font-size: 12px;">
+							<text>{{ item.size }}</text>
+							<text class="margin-left font-13">{{ item.title }}</text>
+						</view>
+						<view class="text-center mt-20 margin-bottom">
+							<text>{{item.subtitle}}</text>
+						</view>
+					</view>
+				</template>
+			</tm-card>
+		</view>
 		<tabbar />
-	</view>
+	</z-paging>
 </template>
 
 <script>
@@ -45,6 +43,13 @@
 		data() {
 			return {
 				productList: [],
+				categoryId: ''
+			}
+		},
+		onShow() {
+			this.categoryId = getApp().globalData.categoryId
+			if (this.categoryId) {
+				this.$refs.paging.reload();
 			}
 		},
 		mounted() {},
@@ -53,7 +58,8 @@
 			getProductList(pageNum, pageSize) {
 				api.getProductList({
 					pageNum: pageNum,
-					pageSize: pageSize
+					pageSize: pageSize,
+					categoryId: this.categoryId
 				}).then(res => {
 					const list = res.rows
 					list.forEach(item => {
@@ -64,9 +70,34 @@
 					this.$refs.paging.complete(false);
 				})
 			},
+			handleCategoryEvent(data) {
+				this.categoryId = data;
+				this.$refs.paging.reload();
+			},
+			// 查看详情
+			toDetails(product) {
+				uni.navigateTo({
+					url: "/pages/case/details?id=" + product.id
+				})
+			},
 			// 收藏
-			collectProdtct() {
-				
+			collectProdtct(product) {
+				if (product.collect) {
+					api.cancelCollect({
+						productId: product.id
+					}).then(res => {
+						uni.$tm.toast("已取消收藏")
+						this.$refs.paging.refresh();
+					})
+				} else {
+					api.addCollect({
+						productId: product.id
+					}).then(res => {
+						uni.$tm.toast("已收藏")
+						this.$refs.paging.refresh();
+					})
+				}
+				this.getProductList()
 			}
 		}
 	}
@@ -77,7 +108,7 @@
 		margin-top: 60rpx;
 		font-size: 17px;
 	}
-	
+
 	.case-card {
 		margin: 0 10%;
 	}

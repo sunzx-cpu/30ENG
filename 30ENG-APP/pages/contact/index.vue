@@ -1,28 +1,28 @@
 <template>
 	<view>
 		<menubar ref="menubar" />
-		<view>
+		<view class="index-content">
 			<view class="mine-map">
-				<tm-images src="../static/images/map.png"></></tm-images>
+				<tm-images src="../static/images/map.png"></tm-images>
 			</view>
 			<view class="mine-contact">
 				<view class="margin-left-lg margin-right-lg padding-top-lg">
 					<text class="mine-contact-text">FREQUENTLY ASKED QUESTIONS CONTACT US</text>
 				</view>
 				<view class="margin-left-lg margin-right-lg margin-top-lg flex">
-					<tm-icons :size="45" name="../../static/images/phone.png" @click="openLeftMenu"></tm-icons>
+					<tm-icons :size="45" name="/static/images/phone.png"></tm-icons>
 					<text class="margin-left-sm">電話/ Whatsapp: {{companyInfo.phone}}</text>
 				</view>
 				<view class="margin-left-lg margin-right-lg margin-top-lg flex">
-					<tm-icons :size="45" name="../../static/images/email.png" @click="openLeftMenu"></tm-icons>
+					<tm-icons :size="45" name="/static/images/email.png"></tm-icons>
 					<text class="margin-left-sm">電郵: {{companyInfo.email}}</text>
 				</view>
 				<view class="margin-left-lg margin-right-lg margin-top-lg flex">
-					<tm-icons :size="45" name="../../static/images/businessHours.png" @click="openLeftMenu"></tm-icons>
+					<tm-icons :size="45" name="/static/images/businessHours.png"></tm-icons>
 					<text class="margin-left-sm">營業時間: {{companyInfo.businessHours}}</text>
 				</view>
 				<view class="margin-left-lg margin-right-lg margin-top-lg padding-bottom-lg flex">
-					<tm-icons :size="45" name="../../static/images/address.png" @click="openLeftMenu"></tm-icons>
+					<tm-icons :size="45" name="/static/images/address.png"></tm-icons>
 					<text class="margin-left-sm">地址: {{companyInfo.address}}</text>
 				</view>
 			</view>
@@ -31,16 +31,16 @@
 					<text>SEND US AN EMAIL</text>
 				</view>
 				<view>
-					<tm-input :border-bottom="false" :vertical="true" title="First Name"
-						border-color="grey-lighten-1" :round="10" :height="50" placeholder=""></tm-input>
+					<tm-input :border-bottom="false" :vertical="true" title="First Name" border-color="grey-lighten-1"
+						:round="10" :height="50" placeholder=""></tm-input>
 				</view>
 				<view>
-					<tm-input :border-bottom="false" :vertical="true" title="Last Name"
-						border-color="grey-lighten-1" :round="10" :height="50" placeholder=""></tm-input>
+					<tm-input :border-bottom="false" :vertical="true" title="Last Name" border-color="grey-lighten-1"
+						:round="10" :height="50" placeholder=""></tm-input>
 				</view>
 				<view>
-					<tm-input :border-bottom="false" :vertical="true" title="Email"
-						border-color="grey-lighten-1" :round="10" :height="50" placeholder=""></tm-input>
+					<tm-input :border-bottom="false" :vertical="true" title="Email" border-color="grey-lighten-1"
+						:round="10" :height="50" placeholder=""></tm-input>
 				</view>
 				<view>
 					<tm-input input-type="textarea" :border-bottom="false" :vertical="true" title="Your Message"
@@ -87,34 +87,38 @@
 			},
 			// 留言
 			sendEmail() {
-				
+
 			}
 		}
 	}
 </script>
 
 <style lang="scss">
-	.mine-map {
-		margin: 20rpx;
-	}
+	.index-content {
 
-	.mine-contact {
-		background-color: #EDE8E8;
-		width: 100%;
-		padding: 0 25rpx;
-
-		.mine-contact-text {
-			font-size: 18px;
-			font-weight: 300;
+		.mine-map {
+			margin: 20rpx;
+			height: 200px;
 		}
-	}
 
-	.mine-send {
-		margin: 35rpx;
+		.mine-contact {
+			background-color: #EDE8E8;
+			width: 100%;
+			padding: 0 25rpx;
 
-		.mine-send-title {
-			font-size: 13px;
-			font-weight: bold;
+			.mine-contact-text {
+				font-size: 18px;
+				font-weight: 300;
+			}
+		}
+
+		.mine-send {
+			margin: 35rpx 35rpx 0;
+
+			.mine-send-title {
+				font-size: 13px;
+				font-weight: bold;
+			}
 		}
 	}
 </style>

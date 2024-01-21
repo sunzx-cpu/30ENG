@@ -1,8 +1,9 @@
 package com.ruoyi.eng.service;
 
-import java.util.List;
 import com.baomidou.mybatisplus.extension.service.IService;
 import com.ruoyi.eng.domain.ProductCollect;
+
+import java.util.List;
 
 /**
  * 收藏Service接口
@@ -32,17 +33,15 @@ public interface IProductCollectService extends IService<ProductCollect>
      * 新增收藏
      * 
      * @param productCollect 收藏
-     * @return 结果
      */
-    public int insertProductCollect(ProductCollect productCollect);
+    public void addCollect(ProductCollect productCollect);
 
     /**
      * 修改收藏
      * 
      * @param productCollect 收藏
-     * @return 结果
      */
-    public int updateProductCollect(ProductCollect productCollect);
+    public void cancelCollect(ProductCollect productCollect);
 
     /**
      * 批量删除收藏
