@@ -1,32 +1,37 @@
 <template>
-	<z-paging ref="paging" v-model="productList" use-page-scroll @query="getProductList">
+	<view>
 		<menubar ref="menubar" @changeCategory="handleCategoryEvent" />
-		<view class="case-text text-center">
-			<text class="text-bold">案例</text>
-		</view>
-		<view class="case-card">
-			<tm-card v-for="item in productList" :key="item.id" :action-border="false" :titleBorder="false" :shadow="7"
-				@click="toDetails(item)">
-				<template v-slot:content="{ text }">
-					<view>
-						<tm-images :previmage="false" model="widthFix" :height="350" :src="item.cover"></tm-images>
-						<view class="text-right mt-20" @click.stop="collectProdtct(item)">
-							<tm-icons :size="30" :color="item.collect ? 'yellow' : 'grey'"
-								:name="item.collect ? 'icon-heart-fill' : 'icon-like'"></tm-icons>
-						</view>
-						<view class="text-center mt-20 text-bold" style="font-size: 12px;">
-							<text>{{ item.size }}</text>
-							<text class="margin-left font-13">{{ item.title }}</text>
-						</view>
-						<view class="text-center mt-20 margin-bottom">
-							<text>{{item.subtitle}}</text>
-						</view>
-					</view>
-				</template>
-			</tm-card>
+		<view>
+			<z-paging ref="paging" v-model="productList" safe-area-inset-bottom use-page-scroll @query="getProductList">
+				<view class="case-text text-center">
+					<text class="text-bold">案例</text>
+				</view>
+				<view class="case-card">
+					<tm-card v-for="item in productList" :key="item.id" :action-border="false" :titleBorder="false"
+						:shadow="7" @click="toDetails(item)">
+						<template v-slot:content="{ text }">
+							<view>
+								<tm-images :previmage="false" model="widthFix" :height="350"
+									:src="item.cover"></tm-images>
+								<view class="text-right mt-20" @click.stop="collectProdtct(item)">
+									<tm-icons :size="30" :color="item.collect ? 'yellow' : 'grey'"
+										:name="item.collect ? 'icon-heart-fill' : 'icon-like'"></tm-icons>
+								</view>
+								<view class="text-center mt-20 text-bold" style="font-size: 12px;">
+									<text>{{ item.size }}</text>
+									<text class="margin-left font-13">{{ item.title }}</text>
+								</view>
+								<view class="text-center mt-20 margin-bottom">
+									<text>{{item.subtitle}}</text>
+								</view>
+							</view>
+						</template>
+					</tm-card>
+				</view>
+			</z-paging>
 		</view>
 		<tabbar />
-	</z-paging>
+	</view>
 </template>
 
 <script>
@@ -34,8 +39,12 @@
 	import tabbar from '@/components/tabbar'
 	import * as api from '@/api/api.js'
 	import config from '@/config'
+	// 使用页面滚动时引入此mixin，用于监听和处理onPullDownRefresh等页面生命周期方法(如果全局引入了，就不要这一步，全局引入示例见main.js)
+	import ZPMixin from '@/uni_modules/z-paging/components/z-paging/js/z-paging-mixin'
 
 	export default {
+		// 注意这一步不要漏掉，必须注册mixins(如果全局引入了，就不要这一步，全局引入示例见main.js)
+		mixins: [ZPMixin],
 		components: {
 			menubar,
 			tabbar

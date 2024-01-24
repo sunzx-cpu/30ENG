@@ -10,7 +10,6 @@
 		name: "tabbar",
 		data() {
 			return {
-				activeIndex: 0,
 				tabList: [{
 						iconSize: 36,
 						icon: 'icon-home',
@@ -38,11 +37,7 @@
 				],
 			};
 		},
-		methods: {
-			init(index) {
-				this.activeIndex = index
-			}
-		}
+		methods: {}
 	}
 </script>
 

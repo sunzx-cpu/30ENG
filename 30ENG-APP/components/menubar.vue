@@ -87,11 +87,8 @@
 			},
 			// 查询分类
 			getCategoryList() {
-				api.getCategoryList({
-					pageNum: 1,
-					pageSize: 100,
-				}).then(res => {
-					let categoryOptions = res.rows
+				api.getCategoryList().then(res => {
+					let categoryOptions = res.data
 					let items = []
 					categoryOptions.forEach(item => {
 						let category = {

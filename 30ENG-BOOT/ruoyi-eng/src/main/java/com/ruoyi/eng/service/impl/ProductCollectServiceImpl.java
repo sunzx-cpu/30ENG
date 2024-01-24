@@ -47,6 +47,30 @@ public class ProductCollectServiceImpl extends ServiceImpl<ProductCollectMapper,
     }
 
     /**
+     * 新增收藏
+     *
+     * @param productCollect 收藏
+     * @return 结果
+     */
+    @Override
+    public int insertProductCollect(ProductCollect productCollect) {
+        productCollect.setCreateTime(DateUtils.getNowDate());
+        return productCollectMapper.insertProductCollect(productCollect);
+    }
+
+    /**
+     * 修改收藏
+     *
+     * @param productCollect 收藏
+     * @return 结果
+     */
+    @Override
+    public int updateProductCollect(ProductCollect productCollect) {
+        productCollect.setUpdateTime(DateUtils.getNowDate());
+        return productCollectMapper.updateProductCollect(productCollect);
+    }
+
+    /**
      * 加入收藏
      *
      * @param productCollect 收藏

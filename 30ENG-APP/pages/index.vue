@@ -55,7 +55,8 @@
 					<tm-scroll width="680">
 						<tm-row>
 							<tm-col :grid="6" v-for="(item,index) in productList" :key="index">
-								<tm-sheet style="border: 1px solid #797979;" border :margin="[0,0]" :padding="[20,20]" width="320" height="450">
+								<tm-sheet style="border: 1px solid #797979;" border :margin="[0,0]" :padding="[20,20]"
+									width="320" height="450">
 									<view class="c-s-content">
 										<view class="mt-20">
 											<tm-avatar :size="150"></tm-avatar>
@@ -119,14 +120,12 @@
 			// 查询首页分类
 			getCategoryList() {
 				api.getCategoryList({
-					pageNum: 1,
-					pageSize: 6,
 					showIndex: "1"
 				}).then(res => {
-					res.rows.forEach(item => {
+					this.categoryList = res.data
+					this.categoryList.forEach(item => {
 						item.cover = config.baseUrl + item.cover
 					})
-					this.categoryList = res.rows
 				})
 			},
 			// 查询首页产品列表
@@ -150,6 +149,7 @@
 	.main {
 		width: 100%;
 	}
+
 	.content {
 
 		.c-block {
@@ -213,8 +213,9 @@
 
 			.c-scroll {
 				margin: 40rpx 40rpx;
-				.c-scroll-user {
-				}
+
+				.c-scroll-user {}
+
 				.c-s-content {
 					display: flex;
 					flex-direction: column;
@@ -223,7 +224,7 @@
 					line-height: 60rpx;
 				}
 			}
-			
+
 			.c-footer {
 				height: 200px;
 				background-color: #349E37;
@@ -232,17 +233,17 @@
 				justify-content: left;
 				color: #FFF;
 				font-size: 16px;
-				
+
 				.c-f-text1 {
 					margin-top: 60rpx;
 					margin-left: 40rpx;
 				}
-				
+
 				.c-f-text2 {
 					margin-top: 40rpx;
 					margin-left: 40rpx;
 				}
-				
+
 				.c-f-btn {
 					margin-top: 20rpx;
 					margin-left: 40rpx;
@@ -264,7 +265,7 @@
 		margin-top: 20px;
 		margin-bottom: 20px;
 	}
-	
+
 	/deep/ .border-t-1 {
 		border: none;
 	}

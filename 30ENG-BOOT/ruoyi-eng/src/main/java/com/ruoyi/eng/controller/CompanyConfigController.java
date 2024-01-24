@@ -17,14 +17,13 @@ import java.util.List;
 
 /**
  * 公司配置Controller
- * 
+ *
  * @author 30ENG
  * @date 2024-01-10
  */
 @RestController
 @RequestMapping("/eng/companyConfig")
-public class CompanyConfigController extends BaseController
-{
+public class CompanyConfigController extends BaseController {
     @Autowired
     private ICompanyConfigService companyConfigService;
 
@@ -33,8 +32,7 @@ public class CompanyConfigController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('eng:companyConfig:list')")
     @GetMapping("/list")
-    public TableDataInfo list(CompanyConfig companyConfig)
-    {
+    public TableDataInfo list(CompanyConfig companyConfig) {
         startPage();
         List<CompanyConfig> list = companyConfigService.selectCompanyConfigList(companyConfig);
         return getDataTable(list);
@@ -46,8 +44,7 @@ public class CompanyConfigController extends BaseController
     @PreAuthorize("@ss.hasPermi('eng:companyConfig:export')")
     @Log(title = "公司配置", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
-    public void export(HttpServletResponse response, CompanyConfig companyConfig)
-    {
+    public void export(HttpServletResponse response, CompanyConfig companyConfig) {
         List<CompanyConfig> list = companyConfigService.selectCompanyConfigList(companyConfig);
         ExcelUtil<CompanyConfig> util = new ExcelUtil<CompanyConfig>(CompanyConfig.class);
         util.exportExcel(response, list, "公司配置数据");
@@ -58,8 +55,7 @@ public class CompanyConfigController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('eng:companyConfig:query')")
     @GetMapping(value = "/{id}")
-    public AjaxResult getInfo(@PathVariable("id") Long id)
-    {
+    public AjaxResult getInfo(@PathVariable("id") Long id) {
         return success(companyConfigService.selectCompanyConfigById(id));
     }
 
@@ -69,8 +65,7 @@ public class CompanyConfigController extends BaseController
     @PreAuthorize("@ss.hasPermi('eng:companyConfig:add')")
     @Log(title = "公司配置", businessType = BusinessType.INSERT)
     @PostMapping
-    public AjaxResult add(@RequestBody CompanyConfig companyConfig)
-    {
+    public AjaxResult add(@RequestBody CompanyConfig companyConfig) {
         return toAjax(companyConfigService.insertCompanyConfig(companyConfig));
     }
 
@@ -80,8 +75,7 @@ public class CompanyConfigController extends BaseController
     @PreAuthorize("@ss.hasPermi('eng:companyConfig:edit')")
     @Log(title = "公司配置", businessType = BusinessType.UPDATE)
     @PutMapping
-    public AjaxResult edit(@RequestBody CompanyConfig companyConfig)
-    {
+    public AjaxResult edit(@RequestBody CompanyConfig companyConfig) {
         return toAjax(companyConfigService.updateCompanyConfig(companyConfig));
     }
 
@@ -90,9 +84,8 @@ public class CompanyConfigController extends BaseController
      */
     @PreAuthorize("@ss.hasPermi('eng:companyConfig:remove')")
     @Log(title = "公司配置", businessType = BusinessType.DELETE)
-	@DeleteMapping("/{ids}")
-    public AjaxResult remove(@PathVariable Long[] ids)
-    {
+    @DeleteMapping("/{ids}")
+    public AjaxResult remove(@PathVariable Long[] ids) {
         return toAjax(companyConfigService.deleteCompanyConfigByIds(ids));
     }
 }

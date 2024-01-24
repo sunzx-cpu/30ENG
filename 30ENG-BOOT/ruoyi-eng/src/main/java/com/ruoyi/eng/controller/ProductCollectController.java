@@ -60,27 +60,23 @@ public class ProductCollectController extends BaseController {
     }
 
     /**
-     * 加入收藏
+     * 新增收藏
      */
     @PreAuthorize("@ss.hasPermi('eng:productCollect:add')")
     @Log(title = "收藏", businessType = BusinessType.INSERT)
-    @PostMapping("addCollect")
+    @PostMapping
     public AjaxResult add(@RequestBody ProductCollect productCollect) {
-        productCollect.setUserId(getUserId());
-        productCollectService.addCollect(productCollect);
-        return success();
+        return toAjax(productCollectService.insertProductCollect(productCollect));
     }
 
     /**
-     * 取消收藏
+     * 修改收藏
      */
     @PreAuthorize("@ss.hasPermi('eng:productCollect:edit')")
     @Log(title = "收藏", businessType = BusinessType.UPDATE)
-    @PostMapping("cancelCollect")
+    @PutMapping
     public AjaxResult edit(@RequestBody ProductCollect productCollect) {
-        productCollect.setUserId(getUserId());
-        productCollectService.cancelCollect(productCollect);
-        return success();
+        return toAjax(productCollectService.updateProductCollect(productCollect));
     }
 
     /**

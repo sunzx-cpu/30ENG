@@ -3,6 +3,12 @@
 		"^tm-(.*)": "@/tm-vuetify/components/tm-$1/tm-$1.vue"
 	},
 	"pages": [{
+			"path": "pages/index",
+			"style": {
+				"navigationBarTitleText": "30ENG",
+				"navigationStyle": "custom"
+			}
+		}, {
 			"path": "pages/login",
 			"style": {
 				"navigationBarTitleText": "登录",
@@ -12,12 +18,6 @@
 			"path": "pages/register",
 			"style": {
 				"navigationBarTitleText": "注册",
-				"navigationStyle": "custom"
-			}
-		}, {
-			"path": "pages/index",
-			"style": {
-				"navigationBarTitleText": "30ENG",
 				"navigationStyle": "custom"
 			}
 		}, {
@@ -41,10 +41,9 @@
 			}
 		},
 		{
-			"path" : "pages/case/details",
-			"style" : 
-			{
-				"navigationBarTitleText" : "案例詳情",
+			"path": "pages/case/details",
+			"style": {
+				"navigationBarTitleText": "案例詳情",
 				"enablePullDownRefresh": false
 			}
 		},

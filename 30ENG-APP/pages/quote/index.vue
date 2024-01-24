@@ -24,7 +24,7 @@
 										</uni-text>2. 服務選項 (可多選)</uni-view>
 								</uni-view>
 								<tm-groupcheckbox @change="changeCheckbox">
-									<tm-checkbox v-for="(item, index) in productList" :key="index"
+									<tm-checkbox :name="item.id" v-for="(item, index) in productList" :key="index"
 										v-model="productList[index].category" color="grey" :size="26" :round="0"
 										:label="item.title"></tm-checkbox>
 								</tm-groupcheckbox>
@@ -36,10 +36,10 @@
 									suffix-icon="icon-calendar-alt"></tm-input>
 							</tm-calendar>
 
-							<tm-pickers :default-value.sync="formData.decorationPrice" rang-key="dictLabel"
+							<tm-pickers :default-value.sync="formData.decorationPriceObject" rang-key="dictLabel"
 								:list="decorationPriceOptions">
-								<tm-input name="decorationPrice" :vertical="true" required disabled title="4. 裝修預算"
-									input-type="text" :value="obTDecorationPrice(formData.decorationPrice)"
+								<tm-input name="decorationPriceObject" :vertical="true" required disabled title="4. 裝修預算"
+									input-type="text" :value="obTDecorationPrice(formData.decorationPriceObject)"
 									border-color="grey-lighten-1" suffix-icon="icon-angle-right"></tm-input>
 							</tm-pickers>
 
@@ -89,11 +89,8 @@
 		methods: {
 			// 查询分类
 			getCategoryList() {
-				api.getCategoryList({
-					pageNum: 1,
-					pageSize: 100,
-				}).then(res => {
-					this.categoryOptions = res.rows
+				api.getCategoryList().then(res => {
+					this.categoryOptions = res.data
 				})
 			},
 			// 根据分类查询产品列表
@@ -154,12 +151,18 @@
 				if (this.formData.categoryCheckedList.length === 0) {
 					uni.$tm.toast("请填写必填项。")
 				}
-				console.log(this.formData)
-			},
-			//当前使用自动验证提交数据到服务器时，提交后，会触发此request事件，下面 的e是服务器返回的数据。
-			success(e) {
-				//提交成功 。
-				uni.$tm.toast(e.msg)
+				this.formData.categoryId = this.formData.category[0].id
+				this.formData.productId = this.formData.categoryCheckedList.map(m => m.value).join(",")
+				this.formData.decorationPrice = this.formData.decorationPriceObject[0].dictLabel
+				// console.log(this.formData)
+				// 创建报价
+				api.createQuote(this.formData).then(res => {
+					// this.formData = {}
+					uni.$tm.toast("報價成功")
+				}).catch(() => {
+					// this.formData = {}
+					uni.$tm.toast("報價失敗")
+				})
 			}
 		}
 	}
