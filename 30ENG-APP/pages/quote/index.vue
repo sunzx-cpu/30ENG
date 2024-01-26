@@ -5,7 +5,7 @@
 			<view class="quote-text text-center">
 				<text class="text-bold">報價</text>
 				<view class="c-s-content">
-					<tm-form @submit="submit" ref="formData" @request="success" method="post">
+					<tm-form @submit="submit" ref="formData">
 						<tm-sheet style="border: 1px solid #797979;" border :margin="[30,30]" :padding="[20,20]">
 							<tm-pickers :default-value.sync="formData.category" rang-key="name" :list="categoryOptions"
 								@confirm="confirmCategory">
@@ -58,6 +58,7 @@
 				</view>
 			</view>
 		</view>
+		<occupation />
 		<tabbar />
 	</view>
 </template>
@@ -65,6 +66,7 @@
 <script>
 	import menubar from '@/components/menubar'
 	import tabbar from '@/components/tabbar'
+	import occupation from '@/components/occupation'
 	import * as api from '@/api/api.js'
 	import * as dict from '@/api/system/dict/data.js'
 	import config from '@/config'
@@ -72,7 +74,8 @@
 	export default {
 		components: {
 			menubar,
-			tabbar
+			tabbar,
+			occupation
 		},
 		data() {
 			return {
@@ -147,6 +150,7 @@
 				//e为false表示校验未通过。否则为数据集合对象数据。
 				if (e === false) {
 					uni.$tm.toast("请填写必填项。")
+					return
 				}
 				if (this.formData.categoryCheckedList.length === 0) {
 					uni.$tm.toast("请填写必填项。")

@@ -93,7 +93,7 @@
 			init() {
 				let cl = this;
 				//#ifdef H5 || APP-VUE || APP-PLUS
-				cl = this.$children[0];
+				// cl = this.$children[0];
 				//#endif
 				
 				this.$nextTick(function(){

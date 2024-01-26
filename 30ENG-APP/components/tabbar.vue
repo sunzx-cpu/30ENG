@@ -1,7 +1,7 @@
 <template>
 	<view>
 		<tm-bottomnavigation icon-color-grey="grey" bg-theme="black" position="bottom" icon-color="white"
-			:list="tabList"></tm-bottomnavigation>
+			:list="tabList" :safe="false"></tm-bottomnavigation>
 	</view>
 </template>
 

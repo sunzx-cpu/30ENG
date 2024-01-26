@@ -32,19 +32,19 @@
 				</view>
 				<view class="c-clock">
 					<tm-images :previmage="false" model="widthFix" :width="200"
-						src="../static/images/clock.png"></tm-images>
+						src="static/images/clock.png"></tm-images>
 					<text class="c-title">免費現場度量及報</text>
 					<text class="c-subtitle">為提供更精準的專業規劃，我們將安排資深設計師前往現場，免費進行丈量與查詢。</text>
 				</view>
 				<view class="c-clock">
 					<tm-images :previmage="false" model="widthFix" :width="200"
-						src="../static/images/clock.png"></tm-images>
+						src="static/images/clock.png"></tm-images>
 					<text class="c-title">專業查詢溝通</text>
 					<text class="c-subtitle">在詳細規劃前，可先線上預約查詢與估價，我們將有專人依據您的需求安排相關服務。</text>
 				</view>
 				<view class="c-clock">
 					<tm-images :previmage="false" model="widthFix" :width="200"
-						src="../static/images/clock.png"></tm-images>
+						src="static/images/clock.png"></tm-images>
 					<text class="c-title">一條龍多元服務</text>
 					<text class="c-subtitle">整合多元服務，包辦專屬於您的工作空間設計及地板、為您一次搞定安裝。</text>
 				</view>
@@ -75,7 +75,7 @@
 				<view class="c-footer">
 					<text class="c-f-text1 text-bold">聯絡我們或索取項目報價</text>
 					<text class="c-f-text2 font-13">專業鋪砌各類木地板/ 植物</text>
-					<tm-button class="c-f-btn" plan size="m" :height="50">立即報價</tm-button>
+					<tm-button class="c-f-btn" plan size="m" :height="50" @click="routeQuote">立即報價</tm-button>
 				</view>
 			</view>
 		</view>
@@ -102,7 +102,6 @@
 				rate: 5
 			}
 		},
-		onLoad: function() {},
 		mounted() {
 			this.getCompanyInfo()
 			this.getCategoryList()
@@ -140,7 +139,12 @@
 					})
 					this.productList = res.rows
 				})
-			}
+			},
+			routeQuote() {
+				uni.switchTab({
+					url: "/pages/quote/index"
+				});
+			},
 		}
 	}
 </script>
@@ -175,11 +179,10 @@
 			position: absolute;
 			z-index: 0;
 			height: 827px;
-			width: 600px;
+			width: 100%;
 			margin-top: 50px;
-			left: -100px;
 			background-color: #E1DEDE;
-			transform: rotate(348deg);
+			transform: skewY(348deg);
 			overflow: hidden;
 		}
 
@@ -208,7 +211,7 @@
 			}
 
 			.c-btn-mt2 {
-				margin-top: 140px;
+				margin-top: 120px;
 			}
 
 			.c-scroll {

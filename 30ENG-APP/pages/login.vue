@@ -28,6 +28,9 @@
 	import {
 		getCodeImg
 	} from '@/api/login'
+	import {
+		getToken
+	} from '@/utils/auth'
 
 	export default {
 		data() {
@@ -42,6 +45,11 @@
 					password: "admin123"
 				},
 				checkedCondition: false
+			}
+		},
+		onLoad() {
+			if (getToken()) {
+				this.$tab.reLaunch('/pages/index')
 			}
 		},
 		methods: {

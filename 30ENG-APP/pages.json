@@ -3,15 +3,15 @@
 		"^tm-(.*)": "@/tm-vuetify/components/tm-$1/tm-$1.vue"
 	},
 	"pages": [{
-			"path": "pages/index",
-			"style": {
-				"navigationBarTitleText": "30ENG",
-				"navigationStyle": "custom"
-			}
-		}, {
 			"path": "pages/login",
 			"style": {
 				"navigationBarTitleText": "登录",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "pages/index",
+			"style": {
+				"navigationBarTitleText": "30ENG",
 				"navigationStyle": "custom"
 			}
 		}, {
@@ -58,8 +58,8 @@
 	"tabBar": {
 		"color": "#000000",
 		"selectedColor": "#000000",
-		"borderStyle": "white",
-		"backgroundColor": "#ffffff",
+		"borderStyle": "000000",
+		"backgroundColor": "#000000",
 		"list": [{
 			"pagePath": "pages/index",
 			"text": "Home"

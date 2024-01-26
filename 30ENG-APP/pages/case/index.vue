@@ -30,6 +30,7 @@
 				</view>
 			</z-paging>
 		</view>
+		<occupation />
 		<tabbar />
 	</view>
 </template>
@@ -37,6 +38,7 @@
 <script>
 	import menubar from '@/components/menubar'
 	import tabbar from '@/components/tabbar'
+	import occupation from '@/components/occupation'
 	import * as api from '@/api/api.js'
 	import config from '@/config'
 	// 使用页面滚动时引入此mixin，用于监听和处理onPullDownRefresh等页面生命周期方法(如果全局引入了，就不要这一步，全局引入示例见main.js)
@@ -47,7 +49,8 @@
 		mixins: [ZPMixin],
 		components: {
 			menubar,
-			tabbar
+			tabbar,
+			occupation
 		},
 		data() {
 			return {

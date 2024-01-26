@@ -2,7 +2,7 @@
 	<view>
 		<menubar ref="menubar" />
 		<view class="mine-map">
-			<tm-images src="../static/images/map.png"></tm-images>
+			<tm-images src="static/images/map.png"></tm-images>
 		</view>
 		<view class="mine-contact">
 			<view class="margin-left-lg margin-right-lg padding-top-lg">
@@ -54,6 +54,7 @@
 				</view>
 			</tm-form>
 		</view>
+		<occupation />
 		<tabbar />
 	</view>
 </template>
@@ -61,13 +62,15 @@
 <script>
 	import menubar from '@/components/menubar'
 	import tabbar from '@/components/tabbar'
+	import occupation from '@/components/occupation'
 	import * as api from '@/api/api.js'
 	import config from '@/config'
 
 	export default {
 		components: {
 			menubar,
-			tabbar
+			tabbar,
+			occupation
 		},
 		data() {
 			return {
@@ -94,6 +97,7 @@
 				//e为false表示校验未通过。否则为数据集合对象数据。
 				if (e === false) {
 					uni.$tm.toast("请填写必填项。")
+					return
 				}
 				api.addMessage(e).then(res => {
 					uni.$tm.toast("留言成功")
