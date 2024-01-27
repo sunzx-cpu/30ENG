@@ -70,3 +70,20 @@ export function createQuote(data) {
 	data: data
   })
 }
+
+// 添加评分
+export function addScore(data) {
+  return request({
+    url: '/app/api/addScore',
+    method: 'post',
+	data: data
+  })
+}
+
+// 查询评分列表
+export function getScoreList() {
+  return request({
+    url: '/app/api/getScoreList',
+    method: 'get'
+  })
+}

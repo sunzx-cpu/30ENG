@@ -60,9 +60,7 @@
 		},
 		onShow() {
 			this.categoryId = getApp().globalData.categoryId
-			if (this.categoryId) {
-				this.$refs.paging.reload();
-			}
+			this.$refs.paging.reload();
 		},
 		mounted() {},
 		methods: {

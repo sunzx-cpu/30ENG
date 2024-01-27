@@ -59,7 +59,13 @@ public class QuoteOrderServiceImpl extends ServiceImpl<QuoteOrderMapper, QuoteOr
      */
     @Override
     public List<QuoteOrder> selectQuoteOrderList(QuoteOrder quoteOrder) {
-        return quoteOrderMapper.selectQuoteOrderList(quoteOrder);
+        List<QuoteOrder> quoteOrders = quoteOrderMapper.selectQuoteOrderList(quoteOrder);
+        quoteOrders.forEach(item -> {
+            item.setNickName(sysUserService.selectUserById(item.getUserId()).getNickName());
+            item.setCategoryName(productCategoryMapper.selectProductCategoryById(item.getCategoryId()).getName());
+            item.setProductName(productMapper.selectBatchIds(Arrays.asList(item.getProductId().split(","))).stream().map(Product::getTitle).collect(Collectors.joining(",")));
+        });
+        return quoteOrders;
     }
 
     /**

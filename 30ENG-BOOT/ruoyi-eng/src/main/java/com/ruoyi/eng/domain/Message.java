@@ -1,5 +1,6 @@
 package com.ruoyi.eng.domain;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.ruoyi.common.annotation.Excel;
 import com.ruoyi.common.core.domain.BaseEntity;
@@ -25,6 +26,8 @@ public class Message extends BaseEntity
     /** 用户id */
     @Excel(name = "用户id")
     private Long userId;
+    @TableField(exist = false)
+    private String nickName;
 
     /** 名字 */
     @Excel(name = "名字")

@@ -1,5 +1,6 @@
 package com.ruoyi.eng.domain;
 
+import com.baomidou.mybatisplus.annotation.TableField;
 import com.baomidou.mybatisplus.annotation.TableName;
 import com.fasterxml.jackson.annotation.JsonFormat;
 import com.ruoyi.common.annotation.Excel;
@@ -28,14 +29,20 @@ public class QuoteOrder extends BaseEntity
     /** 用户id */
     @Excel(name = "用户id")
     private Long userId;
+    @TableField(exist = false)
+    private String nickName;
 
     /** 分类id */
     @Excel(name = "分类id")
     private Long categoryId;
+    @TableField(exist = false)
+    private String categoryName;
 
     /** 产品id(多个逗号分隔) */
     @Excel(name = "产品id(多个逗号分隔)")
     private String productId;
+    @TableField(exist = false)
+    private String productName;
 
     /** 装修日期 */
     @JsonFormat(pattern = "yyyy-MM-dd")

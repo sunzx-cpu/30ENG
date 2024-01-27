@@ -38,8 +38,9 @@
 
 							<tm-pickers :default-value.sync="formData.decorationPriceObject" rang-key="dictLabel"
 								:list="decorationPriceOptions">
-								<tm-input name="decorationPriceObject" :vertical="true" required disabled title="4. 裝修預算"
-									input-type="text" :value="obTDecorationPrice(formData.decorationPriceObject)"
+								<tm-input name="decorationPriceObject" :vertical="true" required disabled
+									title="4. 裝修預算" input-type="text"
+									:value="obTDecorationPrice(formData.decorationPriceObject)"
 									border-color="grey-lighten-1" suffix-icon="icon-angle-right"></tm-input>
 							</tm-pickers>
 
@@ -60,6 +61,20 @@
 		</view>
 		<occupation />
 		<tabbar />
+		<!-- 评价弹窗 -->
+		<tm-dialog confirmText="確認" showCancel v-model="showScore" theme="split" title="報價成功,請給予評分"
+			@confirm="confirmScore" @cancel="cancelScore" disabled>
+			<template v-slot:default="{}">
+				<view>
+					<tm-rate v-model="scoreForm.score" color="yellow" show-num></tm-rate>
+				</view>
+				<view class="margin-top">
+					<tm-input v-model="scoreForm.content" input-type="textarea" required :maxlength="30" :height="120"
+						:border-bottom="false" :round="10" placeholder="評價內容" bg-color="grey-lighten-5"
+						clear></tm-input>
+				</view>
+			</template>
+		</tm-dialog>
 	</view>
 </template>
 
@@ -83,6 +98,8 @@
 				categoryOptions: [], // 分类
 				decorationPriceOptions: [], // 装修预算
 				productList: [], // 产品列表
+				showScore: false, // 显示评分
+				scoreForm: {},
 			}
 		},
 		mounted() {
@@ -161,12 +178,39 @@
 				// console.log(this.formData)
 				// 创建报价
 				api.createQuote(this.formData).then(res => {
-					// this.formData = {}
+					this.formData = {}
 					uni.$tm.toast("報價成功")
+					setTimeout(() => {
+						this.showScore = true
+					}, 1000)
 				}).catch(() => {
-					// this.formData = {}
+					this.formData = {}
 					uni.$tm.toast("報價失敗")
 				})
+			},
+			// 提价评价
+			confirmScore() {
+				if (!this.scoreForm.score) {
+					uni.$tm.toast("請選擇評分")
+					return
+				}
+				if (!this.scoreForm.content) {
+					uni.$tm.toast("請輸入評價")
+					return
+				}
+				api.addScore(this.scoreForm).then(res => {
+					this.scoreForm = {}
+					uni.$tm.toast("評價成功")
+				}).catch(() => {
+					this.scoreForm = {}
+					uni.$tm.toast("評價失敗")
+				})
+				this.showScore = false
+			},
+			// 取消评价
+			cancelScore() {
+				this.scoreForm = {}
+				this.showScore = false
 			}
 		}
 	}

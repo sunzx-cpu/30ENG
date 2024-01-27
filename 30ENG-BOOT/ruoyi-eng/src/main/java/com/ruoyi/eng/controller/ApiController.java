@@ -2,6 +2,7 @@ package com.ruoyi.eng.controller;
 
 import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
+import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.eng.domain.*;
 import com.ruoyi.eng.service.*;
@@ -30,6 +31,8 @@ public class ApiController extends BaseController {
     private IMessageService messageService;
     @Autowired
     private IQuoteOrderService quoteOrderService;
+    @Autowired
+    private IScoreService scoreService;
 
     /**
      * 获取公司配置详细信息
@@ -103,5 +106,28 @@ public class ApiController extends BaseController {
         quoteOrder.setUserId(getUserId());
         quoteOrderService.createQuote(quoteOrder);
         return success();
+    }
+
+    /**
+     * 添加评分
+     */
+    @PostMapping("/addScore")
+    public AjaxResult addScore(@RequestBody Score score) {
+        SysUser user = getLoginUser().getUser();
+        score.setUserId(getUserId());
+        score.setName(user.getNickName());
+        score.setAvatar(user.getAvatar());
+        scoreService.save(score);
+        return success();
+    }
+
+    /**
+     * 查询评分列表
+     */
+    @GetMapping("/getScoreList")
+    public TableDataInfo getScoreList() {
+        startPage();
+        List<Score> list = scoreService.list();
+        return getDataTable(list);
     }
 }

@@ -6,7 +6,7 @@
 			<view class="c-block"></view>
 			<view class="c-card">
 				<tm-card v-for="item in categoryList" :key="item.id" :action-border="false" :titleBorder="false"
-					:shadow="6">
+					:shadow="6" @click="routeCase(item)">
 					<template v-slot:content="{ text }">
 						<view>
 							<tm-images :previmage="false" model="widthFix" :src="item.cover"></tm-images>
@@ -16,7 +16,7 @@
 				</tm-card>
 			</view>
 			<view class="c-btn">
-				<tm-button bgcolor="#249C13" block size="l" :height="70">產品案列</tm-button>
+				<tm-button bgcolor="#249C13" block size="l" :height="70" @click="routeCase">產品案列</tm-button>
 			</view>
 			<view class="c-row">
 				<tm-row>
@@ -54,18 +54,25 @@
 				<view class="c-scroll">
 					<tm-scroll width="680">
 						<tm-row>
-							<tm-col :grid="6" v-for="(item,index) in productList" :key="index">
+							<tm-col :grid="6" v-for="(item,index) in scoreList" :key="index">
 								<tm-sheet style="border: 1px solid #797979;" border :margin="[0,0]" :padding="[20,20]"
 									width="320" height="450">
 									<view class="c-s-content">
 										<view class="mt-20">
-											<tm-avatar :size="150"></tm-avatar>
+											<tm-avatar v-if="item.avatar" :size="150" :src="item.avatar"></tm-avatar>
+											<tm-avatar v-else :size="150"></tm-avatar>
 										</view>
 										<view class="mt-20">
-											<tm-rate v-model="rate" color="yellow"></tm-rate>
+											<tm-rate v-model="item.score" color="yellow" disabled></tm-rate>
 										</view>
-										<text class="mt-10 text-bold">很仔細和用心!</text>
-										<text class="text-bold">陳小姐</text>
+										<text class="mt-10 text-bold">{{ item.content.length > 10 ? item.content.substring(0, 7)
+							: item.content }}
+											<tm-helpTips v-if="item.content.length > 10" direction="top"
+												:label="item.content">
+												<tm-icons name="icon-gengduo"></tm-icons>
+											</tm-helpTips>
+										</text>
+										<text class="text-bold">{{ item.name }}</text>
 									</view>
 								</tm-sheet>
 							</tm-col>
@@ -99,13 +106,14 @@
 				companyInfo: {},
 				categoryList: [],
 				productList: [],
-				rate: 5
+				scoreList: []
 			}
 		},
 		mounted() {
 			this.getCompanyInfo()
 			this.getCategoryList()
 			this.getProductList()
+			this.getScoreList()
 		},
 		methods: {
 			// 查询公司信息
@@ -140,6 +148,34 @@
 					this.productList = res.rows
 				})
 			},
+			// 查询客户评分列表
+			getScoreList() {
+				api.getScoreList({
+					pageNum: 1,
+					pageSize: 20,
+				}).then(res => {
+					res.rows.forEach(item => {
+						if (item.avatar) {
+							item.avatar = config.baseUrl + item.avatar
+						}
+					})
+					this.scoreList = res.rows
+				})
+			},
+			// 跳转产品实例
+			routeCase(item) {
+				if (item.id) {
+					getApp().globalData.categoryId = item.id
+					this.$emit("changeCategory", item.id)
+				} else {
+					getApp().globalData.categoryId = ''
+					this.$emit("changeCategory", '')
+				}
+				uni.switchTab({
+					url: "/pages/case/index"
+				});
+			},
+			// 跳转报价
 			routeQuote() {
 				uni.switchTab({
 					url: "/pages/quote/index"

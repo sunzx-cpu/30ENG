@@ -11,7 +11,7 @@
  Target Server Version : 80100 (8.1.0)
  File Encoding         : 65001
 
- Date: 13/01/2024 12:37:51
+ Date: 27/01/2024 14:23:38
 */
 
 SET NAMES utf8mb4;
@@ -38,13 +38,14 @@ CREATE TABLE `en_company_config`  (
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 2 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '公司配置表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of en_company_config
 -- ----------------------------
-INSERT INTO `en_company_config` VALUES (1, '叁拾工程有限公司', '/profile/upload/2024/01/12/logo_20240112182207A001.png', '/profile/upload/2024/01/12/cover_20240112182214A002.png', '/profile/upload/2024/01/12/carousel1_20240112182218A003.jpg,/profile/upload/2024/01/12/carousel2_20240112182222A004.png', '<p><strong>關於叁拾工程</strong></p><p>我們是專科專業工程團隊, 主要業務為:</p><p><br></p><p>1. NeatRoot 品牌無土植物綠化系統</p><p>2. 實木/複合木地板</p><p>3. 戶外防水木地板</p><p>4. 木地板清潔翻新及打磨工程</p>', '9519-3556', 'info@30eng.com.hk', '9-6pm', '尖沙咀柯士甸路25號 永利大樓 2/F A室', 114.180000, 22.300000, '', '2024-01-12 18:27:43', '', '2024-01-12 18:33:40');
+INSERT INTO `en_company_config` VALUES (1, '叁拾工程有限公司', '/profile/upload/2024/01/12/logo_20240112182207A001.png', '/profile/upload/2024/01/12/cover_20240112182214A002.png', '/profile/upload/2024/01/12/carousel1_20240112182218A003.jpg,/profile/upload/2024/01/12/carousel2_20240112182222A004.png', '<h3><strong class=\"ql-size-large\">關於叁拾工程</strong></h3><p><br></p><h5><span class=\"ql-size-large\" style=\"color: rgb(68, 68, 68);\">我們是專科專業工程團隊, 主要業務為:</span></h5><p><br></p><h6><span class=\"ql-size-large\" style=\"color: rgb(136, 136, 136);\">1. NeatRoot 品牌無土植物綠化系統</span></h6><h6><span class=\"ql-size-large\" style=\"color: rgb(136, 136, 136);\">2. 實木/複合木地板</span></h6><h6><span class=\"ql-size-large\" style=\"color: rgb(136, 136, 136);\">3. 戶外防水木地板</span></h6><h6><span class=\"ql-size-large\" style=\"color: rgb(136, 136, 136);\">4. 木地板清潔翻新及打磨工程</span></h6>', '9519-3556', 'info@30eng.com.hk', '9-6pm', '尖沙咀柯士甸路25號 永利大樓 2/F A室', 114.180000, 22.300000, '', '2024-01-12 18:27:43', '', '2024-01-27 12:56:42', NULL);
 
 -- ----------------------------
 -- Table structure for en_message
@@ -62,12 +63,15 @@ CREATE TABLE `en_message`  (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '留言表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '留言表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of en_message
 -- ----------------------------
+INSERT INTO `en_message` VALUES (1, 1, '小姐', '陳', '123123@123.com', '很仔細和用心!', '', '2024-01-21 12:52:05', '', NULL, '0', NULL);
+INSERT INTO `en_message` VALUES (2, 1, '三', '张', '123456@123.com', '6666666', '', '2024-01-25 22:02:34', '', NULL, '0', NULL);
 
 -- ----------------------------
 -- Table structure for en_product
@@ -89,24 +93,25 @@ CREATE TABLE `en_product`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
   `show_recommend` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '是否推荐（0否 1是）',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 13 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '产品表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of en_product
 -- ----------------------------
-INSERT INTO `en_product` VALUES (1, 1, '室內木地板', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/product1_20240113120857A001.jpg\"></p><p class=\"ql-align-center\"><strong>室內地板</strong></p><p class=\"ql-align-center\">地板是室內裝修的其中一個最重要元素，選擇一個最適合家居的地板，不僅能提高室內的美觀度，還會影響到您和家人在日常生活中的舒適度。而在選擇地板時，必須考慮價錢、材料、安裝方法等特點，衡量各種地板的優、缺點，方能選擇一種最合適您家居環境的地板。本文將整理各種地板的價錢、優點、缺點等資料，助您比較不同地板的分別，輕鬆選擇最合乎您家居需要的地板。</p>', '/profile/upload/2024/01/13/image (5)_20240113120948A003.png', '453呎', '0', '', '2024-01-13 12:10:09', '', '2024-01-13 12:26:20', '0', '0');
-INSERT INTO `en_product` VALUES (2, 2, '戶外木地板', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/image (4)_20240113121524A001.png', '700呎', '0', '', '2024-01-13 12:10:09', '', '2024-01-13 12:26:24', '0', '0');
-INSERT INTO `en_product` VALUES (3, 1, '木塑地板', '木塑地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/product1_20240113120857A001.jpg\"></p><p class=\"ql-align-center\"><strong>室內地板</strong></p><p class=\"ql-align-center\">地板是室內裝修的其中一個最重要元素，選擇一個最適合家居的地板，不僅能提高室內的美觀度，還會影響到您和家人在日常生活中的舒適度。而在選擇地板時，必須考慮價錢、材料、安裝方法等特點，衡量各種地板的優、缺點，方能選擇一種最合適您家居環境的地板。本文將整理各種地板的價錢、優點、缺點等資料，助您比較不同地板的分別，輕鬆選擇最合乎您家居需要的地板。</p><p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 4 - copy 1_20240113121748A002.jpg', '200呎', '0', '', '2024-01-13 12:10:09', '', '2024-01-13 12:26:28', '0', '1');
-INSERT INTO `en_product` VALUES (4, 1, '木塑地板1', '木塑地板1', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/product1_20240113120857A001.jpg\"></p><p class=\"ql-align-center\"><strong>室內地板</strong></p><p class=\"ql-align-center\">地板是室內裝修的其中一個最重要元素，選擇一個最適合家居的地板，不僅能提高室內的美觀度，還會影響到您和家人在日常生活中的舒適度。而在選擇地板時，必須考慮價錢、材料、安裝方法等特點，衡量各種地板的優、缺點，方能選擇一種最合適您家居環境的地板。本文將整理各種地板的價錢、優點、缺點等資料，助您比較不同地板的分別，輕鬆選擇最合乎您家居需要的地板。</p><p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 4 - copy 3_20240113123039A002.jpg', '200呎', '0', '', '2024-01-13 12:10:09', '', '2024-01-13 12:30:41', '0', '1');
-INSERT INTO `en_product` VALUES (5, 1, '木塑地板2', '木塑地板2', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/product1_20240113120857A001.jpg\"></p><p class=\"ql-align-center\"><strong>室內地板</strong></p><p class=\"ql-align-center\">地板是室內裝修的其中一個最重要元素，選擇一個最適合家居的地板，不僅能提高室內的美觀度，還會影響到您和家人在日常生活中的舒適度。而在選擇地板時，必須考慮價錢、材料、安裝方法等特點，衡量各種地板的優、缺點，方能選擇一種最合適您家居環境的地板。本文將整理各種地板的價錢、優點、缺點等資料，助您比較不同地板的分別，輕鬆選擇最合乎您家居需要的地板。</p><p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 4 - copy 1_20240113121748A002.jpg', '200呎', '0', '', '2024-01-13 12:10:09', '', '2024-01-13 12:27:50', '0', '1');
-INSERT INTO `en_product` VALUES (6, 2, '戶外木地板1', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 2_20240113123022A001.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:30:28', '0', '0');
-INSERT INTO `en_product` VALUES (7, 2, '戶外木地板2', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 3_20240113123052A003.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:30:54', '0', '0');
-INSERT INTO `en_product` VALUES (8, 2, '戶外木地板3', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 4_20240113123102A004.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:31:04', '0', '0');
-INSERT INTO `en_product` VALUES (9, 2, '戶外木地板4', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 5_20240113123115A005.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:31:17', '0', '0');
-INSERT INTO `en_product` VALUES (10, 2, '戶外木地板5', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 6_20240113123128A006.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:31:30', '0', '0');
-INSERT INTO `en_product` VALUES (11, 2, '戶外木地板6', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 7_20240113123139A007.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:31:42', '0', '0');
-INSERT INTO `en_product` VALUES (12, 3, '無土植物綠化系統', '無土植物綠化系統', '植物也更易生長，可建構大型環保綠化牆，也有助推廣綠化辦公室及家居', '<p class=\"ql-align-center\"><img src=\"/dev-api/profile/upload/2024/01/13/cover_20240113123305A008.png\"></p><p class=\"ql-align-center\"><strong>無土植物綠化系統</strong></p><p class=\"ql-align-center\"><br></p><p class=\"ql-align-center\">植物也更易生長，可建構大型環保綠化牆，也有助推廣綠化辦公室及家居。</p><p class=\"ql-align-center\">致力於建設無土綠牆系統， 在香港創造了大量的綠化牆，定立無土綠化牆的設計、安裝及保養標準；將香港的綠化建設變得更有持續性。</p><p class=\"ql-align-center\">立即報價</p><p><img src=\"https://img02.mockplus.com/rp/image/2024-01-04/2f6553b0-aae0-11ee-8331-a932dbd6e4cc.png\" height=\"359\" width=\"359\"></p><p class=\"ql-align-center\"><span style=\"color: rgb(51, 51, 51);\">綠牆的理念—優化城市中的綠</span></p><p class=\"ql-align-center\"><br></p><p class=\"ql-align-center\"><span style=\"color: rgb(119, 119, 119);\">讓都市和綠色植物一同共存，和植物一起成長、和植物一起生活。</span></p><p class=\"ql-align-center\">創造在任何環境下都有茂盛植生牆在生活中共存的“綠意生活”，這是我們的目標。</p><p class=\"ql-align-center\">與自然環境的和諧共存是人類與環境的根基。</p>', '/profile/upload/2024/01/13/category3_20240113123311A009.png', '500呎', '0', '', '2024-01-13 12:33:33', '', NULL, '0', '0');
+INSERT INTO `en_product` VALUES (1, 1, '室內木地板', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/product1_20240113120857A001.jpg\"></p><p class=\"ql-align-center\"><strong>室內地板</strong></p><p class=\"ql-align-center\">地板是室內裝修的其中一個最重要元素，選擇一個最適合家居的地板，不僅能提高室內的美觀度，還會影響到您和家人在日常生活中的舒適度。而在選擇地板時，必須考慮價錢、材料、安裝方法等特點，衡量各種地板的優、缺點，方能選擇一種最合適您家居環境的地板。本文將整理各種地板的價錢、優點、缺點等資料，助您比較不同地板的分別，輕鬆選擇最合乎您家居需要的地板。</p>', '/profile/upload/2024/01/13/image (5)_20240113120948A003.png', '453呎', '0', '', '2024-01-13 12:10:09', '', '2024-01-13 12:26:20', '0', '0', NULL);
+INSERT INTO `en_product` VALUES (2, 2, '戶外木地板', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/image (4)_20240113121524A001.png', '700呎', '0', '', '2024-01-13 12:10:09', '', '2024-01-13 12:26:24', '0', '0', NULL);
+INSERT INTO `en_product` VALUES (3, 1, '木塑地板', '木塑地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/product1_20240113120857A001.jpg\"></p><p class=\"ql-align-center\"><strong>室內地板</strong></p><p class=\"ql-align-center\">地板是室內裝修的其中一個最重要元素，選擇一個最適合家居的地板，不僅能提高室內的美觀度，還會影響到您和家人在日常生活中的舒適度。而在選擇地板時，必須考慮價錢、材料、安裝方法等特點，衡量各種地板的優、缺點，方能選擇一種最合適您家居環境的地板。本文將整理各種地板的價錢、優點、缺點等資料，助您比較不同地板的分別，輕鬆選擇最合乎您家居需要的地板。</p><p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 4 - copy 1_20240113121748A002.jpg', '200呎', '0', '', '2024-01-13 12:10:09', '', '2024-01-13 12:26:28', '0', '1', NULL);
+INSERT INTO `en_product` VALUES (4, 1, '木塑地板1', '木塑地板1', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/product1_20240113120857A001.jpg\"></p><p class=\"ql-align-center\"><strong>室內地板</strong></p><p class=\"ql-align-center\">地板是室內裝修的其中一個最重要元素，選擇一個最適合家居的地板，不僅能提高室內的美觀度，還會影響到您和家人在日常生活中的舒適度。而在選擇地板時，必須考慮價錢、材料、安裝方法等特點，衡量各種地板的優、缺點，方能選擇一種最合適您家居環境的地板。本文將整理各種地板的價錢、優點、缺點等資料，助您比較不同地板的分別，輕鬆選擇最合乎您家居需要的地板。</p><p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 4 - copy 3_20240113123039A002.jpg', '200呎', '0', '', '2024-01-13 12:10:09', '', '2024-01-13 12:30:41', '0', '1', NULL);
+INSERT INTO `en_product` VALUES (5, 1, '木塑地板2', '木塑地板2', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/product1_20240113120857A001.jpg\"></p><p class=\"ql-align-center\"><strong>室內地板</strong></p><p class=\"ql-align-center\">地板是室內裝修的其中一個最重要元素，選擇一個最適合家居的地板，不僅能提高室內的美觀度，還會影響到您和家人在日常生活中的舒適度。而在選擇地板時，必須考慮價錢、材料、安裝方法等特點，衡量各種地板的優、缺點，方能選擇一種最合適您家居環境的地板。本文將整理各種地板的價錢、優點、缺點等資料，助您比較不同地板的分別，輕鬆選擇最合乎您家居需要的地板。</p><p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 4 - copy 1_20240113121748A002.jpg', '200呎', '0', '', '2024-01-13 12:10:09', '', '2024-01-13 12:27:50', '0', '1', NULL);
+INSERT INTO `en_product` VALUES (6, 2, '戶外木地板1', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 2_20240113123022A001.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:30:28', '0', '0', NULL);
+INSERT INTO `en_product` VALUES (7, 2, '戶外木地板2', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 3_20240113123052A003.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:30:54', '0', '0', NULL);
+INSERT INTO `en_product` VALUES (8, 2, '戶外木地板3', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 4_20240113123102A004.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:31:04', '0', '0', NULL);
+INSERT INTO `en_product` VALUES (9, 2, '戶外木地板4', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 5_20240113123115A005.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:31:17', '0', '0', NULL);
+INSERT INTO `en_product` VALUES (10, 2, '戶外木地板5', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 6_20240113123128A006.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:31:30', '0', '0', NULL);
+INSERT INTO `en_product` VALUES (11, 2, '戶外木地板6', '超耐磨木地板', '獨特表面處理技術，防滑性能優異，美觀自然，ASA外層包裹，質感接近實木，18款顏色', '<p><img src=\"/dev-api/profile/upload/2024/01/13/carousel2_20240113120911A002.png\"></p><p class=\"ql-align-center\"><strong>戶外木地板產品</strong></p><p class=\"ql-align-center\">我們提供的木塑地板、重竹地板和柚木地板和菠蘿格木地板，是耐用穩定的(有檢測報告)，而戶外木支架選用堅固、不易生鏽(有證書)的鉛水通、6063-T5鋁通，可使用超過5年</p>', '/profile/upload/2024/01/13/Image 6 - copy 7_20240113123139A007.jpeg', '700呎', '1', '', '2024-01-13 12:10:09', '', '2024-01-13 12:31:42', '0', '0', NULL);
+INSERT INTO `en_product` VALUES (12, 3, '無土植物綠化系統', '無土植物綠化系統', '植物也更易生長，可建構大型環保綠化牆，也有助推廣綠化辦公室及家居', '<p class=\"ql-align-center\"><img src=\"/dev-api/profile/upload/2024/01/13/cover_20240113123305A008.png\"></p><p class=\"ql-align-center\"><strong>無土植物綠化系統</strong></p><p class=\"ql-align-center\"><br></p><p class=\"ql-align-center\">植物也更易生長，可建構大型環保綠化牆，也有助推廣綠化辦公室及家居。</p><p class=\"ql-align-center\">致力於建設無土綠牆系統， 在香港創造了大量的綠化牆，定立無土綠化牆的設計、安裝及保養標準；將香港的綠化建設變得更有持續性。</p><p class=\"ql-align-center\">立即報價</p><p><img src=\"https://img02.mockplus.com/rp/image/2024-01-04/2f6553b0-aae0-11ee-8331-a932dbd6e4cc.png\" height=\"359\" width=\"359\"></p><p class=\"ql-align-center\"><span style=\"color: rgb(51, 51, 51);\">綠牆的理念—優化城市中的綠</span></p><p class=\"ql-align-center\"><br></p><p class=\"ql-align-center\"><span style=\"color: rgb(119, 119, 119);\">讓都市和綠色植物一同共存，和植物一起成長、和植物一起生活。</span></p><p class=\"ql-align-center\">創造在任何環境下都有茂盛植生牆在生活中共存的“綠意生活”，這是我們的目標。</p><p class=\"ql-align-center\">與自然環境的和諧共存是人類與環境的根基。</p>', '/profile/upload/2024/01/13/category3_20240113123311A009.png', '500呎', '0', '', '2024-01-13 12:33:33', '', NULL, '0', '0', NULL);
 
 -- ----------------------------
 -- Table structure for en_product_category
@@ -121,15 +126,17 @@ CREATE TABLE `en_product_category`  (
   `create_time` datetime NULL DEFAULT NULL COMMENT '创建时间',
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
+  `icon` varchar(255) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '图标',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`) USING BTREE
 ) ENGINE = InnoDB AUTO_INCREMENT = 4 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '产品分类表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of en_product_category
 -- ----------------------------
-INSERT INTO `en_product_category` VALUES (1, '室内地板', '/profile/upload/2024/01/12/category1_20240112192410A005.png', '1', '', '2024-01-12 19:24:14', '', NULL);
-INSERT INTO `en_product_category` VALUES (2, '戶外地板', '/profile/upload/2024/01/12/category2_20240112192444A006.png', '1', '', '2024-01-12 19:24:47', '', NULL);
-INSERT INTO `en_product_category` VALUES (3, '無土綠化', '/profile/upload/2024/01/12/category3_20240112192458A007.png', '1', '', '2024-01-12 19:25:01', '', NULL);
+INSERT INTO `en_product_category` VALUES (1, '室内地板', '/profile/upload/2024/01/12/category1_20240112192410A005.png', '1', '', '2024-01-12 19:24:14', '', NULL, 'icon-databaseset-fill', NULL);
+INSERT INTO `en_product_category` VALUES (2, '戶外地板', '/profile/upload/2024/01/12/category2_20240112192444A006.png', '1', '', '2024-01-12 19:24:47', '', NULL, 'icon-layergroup-fill', NULL);
+INSERT INTO `en_product_category` VALUES (3, '無土綠化', '/profile/upload/2024/01/12/category3_20240112192458A007.png', '1', '', '2024-01-12 19:25:01', '', NULL, 'icon-aligncenter-fill', NULL);
 
 -- ----------------------------
 -- Table structure for en_product_collect
@@ -144,12 +151,16 @@ CREATE TABLE `en_product_collect`  (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '收藏表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1748916436091015171 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '收藏表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of en_product_collect
 -- ----------------------------
+INSERT INTO `en_product_collect` VALUES (1748719900983836673, 1, 1, '', '2024-01-20 22:51:29', '', '2024-01-21 12:58:17', '0', NULL);
+INSERT INTO `en_product_collect` VALUES (1748720369626005506, 1, 2, '', '2024-01-20 22:53:20', '', '2024-01-21 12:40:16', '1', NULL);
+INSERT INTO `en_product_collect` VALUES (1748916436091015170, 1, 3, '', '2024-01-21 11:52:26', '', '2024-01-21 11:52:26', '0', NULL);
 
 -- ----------------------------
 -- Table structure for en_quote_order
@@ -170,12 +181,21 @@ CREATE TABLE `en_quote_order`  (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '报价表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1749427463379595267 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '报价表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of en_quote_order
 -- ----------------------------
+INSERT INTO `en_quote_order` VALUES (1749401529754705921, 1, 1, '1,3', '2024-01-23 00:00:00', '10-20萬', 700, '测试房屋', '无特别要求', '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_quote_order` VALUES (1749408940028710914, 1, 1, '1,3', '2024-01-25 00:00:00', '50萬以上', 800, '测试房屋', '无要求', '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_quote_order` VALUES (1749411529239572481, 1, 1, '1,3', '2024-01-26 00:00:00', '30-35萬', 700, '小屋', '大气、美观', '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_quote_order` VALUES (1749412337951813634, 1, 1, '1,3', '2024-01-26 00:00:00', '30-35萬', 700, '小屋', '大气、美观', '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_quote_order` VALUES (1749422068980367361, 1, 1, '4,5', '2024-01-26 00:00:00', '30-35萬', 700, '小屋', '大气、美观', '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_quote_order` VALUES (1749425517633589250, 1, 1, '4,5', '2024-01-26 00:00:00', '30-35萬', 700, '小屋', '大气、美观', '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_quote_order` VALUES (1749426795835064321, 1, 1, '1,3', '2024-01-26 00:00:00', '50萬以上', 1000, '挪威森林', '大气、美观', '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_quote_order` VALUES (1749427463379595266, 1, 1, '1,3', '2024-01-26 00:00:00', '50萬以上', 1000, '挪威森林', '大气、美观', '', NULL, '', NULL, '0', NULL);
 
 -- ----------------------------
 -- Table structure for en_score
@@ -193,12 +213,19 @@ CREATE TABLE `en_score`  (
   `update_by` varchar(64) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '' COMMENT '更新者',
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `del_flag` char(1) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT '0' COMMENT '删除标志（0代表存在 2代表删除）',
+  `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`id`) USING BTREE
-) ENGINE = InnoDB CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '评分表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 1751093211395072002 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '评分表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of en_score
 -- ----------------------------
+INSERT INTO `en_score` VALUES (1751087634526765057, 1, '30ENG', '/profile/upload/2024/01/12/avatar.png', '很仔細和用心!', 4, '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_score` VALUES (1751092496962420738, 1, '30ENG', '', '很仔細和用心很仔細和用心', 5, '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_score` VALUES (1751092556206964738, 1, '30ENG', '', '一般一般', 1, '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_score` VALUES (1751092573651075073, 1, '30ENG', '', '很仔細和用心', 2, '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_score` VALUES (1751092596694581250, 1, '30ENG', '', '424242423', 3, '', NULL, '', NULL, '0', NULL);
+INSERT INTO `en_score` VALUES (1751093211395072001, 1, '30ENG', '', '特别好', 5, '', NULL, '', NULL, '0', NULL);
 
 -- ----------------------------
 -- Table structure for gen_table
@@ -597,8 +624,8 @@ CREATE TABLE `sys_config`  (
 INSERT INTO `sys_config` VALUES (1, '主框架页-默认皮肤样式名称', 'sys.index.skinName', 'skin-blue', 'Y', 'admin', '2024-01-08 23:45:26', '', NULL, '蓝色 skin-blue、绿色 skin-green、紫色 skin-purple、红色 skin-red、黄色 skin-yellow');
 INSERT INTO `sys_config` VALUES (2, '用户管理-账号初始密码', 'sys.user.initPassword', '123456', 'Y', 'admin', '2024-01-08 23:45:26', '', NULL, '初始化密码 123456');
 INSERT INTO `sys_config` VALUES (3, '主框架页-侧边栏主题', 'sys.index.sideTheme', 'theme-dark', 'Y', 'admin', '2024-01-08 23:45:26', '', NULL, '深色主题theme-dark，浅色主题theme-light');
-INSERT INTO `sys_config` VALUES (4, '账号自助-验证码开关', 'sys.account.captchaEnabled', 'true', 'Y', 'admin', '2024-01-08 23:45:26', '', NULL, '是否开启验证码功能（true开启，false关闭）');
-INSERT INTO `sys_config` VALUES (5, '账号自助-是否开启用户注册功能', 'sys.account.registerUser', 'false', 'Y', 'admin', '2024-01-08 23:45:26', '', NULL, '是否开启注册用户功能（true开启，false关闭）');
+INSERT INTO `sys_config` VALUES (4, '账号自助-验证码开关', 'sys.account.captchaEnabled', 'false', 'Y', 'admin', '2024-01-08 23:45:26', 'admin', '2024-01-13 17:36:46', '是否开启验证码功能（true开启，false关闭）');
+INSERT INTO `sys_config` VALUES (5, '账号自助-是否开启用户注册功能', 'sys.account.registerUser', 'true', 'Y', 'admin', '2024-01-08 23:45:26', 'admin', '2024-01-13 17:36:54', '是否开启注册用户功能（true开启，false关闭）');
 INSERT INTO `sys_config` VALUES (6, '用户登录-黑名单列表', 'sys.login.blackIPList', '', 'Y', 'admin', '2024-01-08 23:45:26', '', NULL, '设置登录IP黑名单限制，多个匹配项以;分隔，支持匹配（*通配、网段）');
 
 -- ----------------------------
@@ -801,7 +828,7 @@ CREATE TABLE `sys_logininfor`  (
   PRIMARY KEY (`info_id`) USING BTREE,
   INDEX `idx_sys_logininfor_s`(`status` ASC) USING BTREE,
   INDEX `idx_sys_logininfor_lt`(`login_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 109 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 185 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '系统访问记录' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_logininfor
@@ -815,6 +842,82 @@ INSERT INTO `sys_logininfor` VALUES (105, 'admin', '127.0.0.1', '内网IP', 'Chr
 INSERT INTO `sys_logininfor` VALUES (106, 'admin', '127.0.0.1', '内网IP', 'Chrome 11', 'Windows 10', '1', '验证码错误', '2024-01-11 13:01:04');
 INSERT INTO `sys_logininfor` VALUES (107, 'admin', '127.0.0.1', '内网IP', 'Chrome 11', 'Windows 10', '0', '登录成功', '2024-01-11 13:01:10');
 INSERT INTO `sys_logininfor` VALUES (108, 'admin', '127.0.0.1', '内网IP', 'Chrome 11', 'Windows 10', '0', '登录成功', '2024-01-12 17:47:10');
+INSERT INTO `sys_logininfor` VALUES (109, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-13 13:29:16');
+INSERT INTO `sys_logininfor` VALUES (110, 'admin', '127.0.0.1', '内网IP', 'Chrome Mobile', 'Android 6.x', '0', '登录成功', '2024-01-13 13:31:23');
+INSERT INTO `sys_logininfor` VALUES (111, 'admin', '127.0.0.1', '内网IP', 'Chrome Mobile', 'Android 6.x', '1', '验证码错误', '2024-01-13 13:44:52');
+INSERT INTO `sys_logininfor` VALUES (112, 'admin', '127.0.0.1', '内网IP', 'Chrome Mobile', 'Android 6.x', '0', '登录成功', '2024-01-13 13:44:59');
+INSERT INTO `sys_logininfor` VALUES (113, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-13 16:21:50');
+INSERT INTO `sys_logininfor` VALUES (114, 'admin', '127.0.0.1', '内网IP', 'Chrome Mobile', 'Android 6.x', '1', '验证码错误', '2024-01-13 16:33:27');
+INSERT INTO `sys_logininfor` VALUES (115, 'admin', '127.0.0.1', '内网IP', 'Chrome Mobile', 'Android 6.x', '0', '登录成功', '2024-01-13 16:33:36');
+INSERT INTO `sys_logininfor` VALUES (116, 'admin', '127.0.0.1', '内网IP', 'Chrome Mobile', 'Android 6.x', '0', '登录成功', '2024-01-13 16:34:51');
+INSERT INTO `sys_logininfor` VALUES (117, 'admin', '127.0.0.1', '内网IP', 'Chrome Mobile', 'Android 6.x', '0', '退出成功', '2024-01-13 16:36:31');
+INSERT INTO `sys_logininfor` VALUES (118, 'admin', '127.0.0.1', '内网IP', 'Chrome 11', 'Windows 10', '0', '退出成功', '2024-01-13 17:37:07');
+INSERT INTO `sys_logininfor` VALUES (119, 'admin', '127.0.0.1', '内网IP', 'Chrome 11', 'Windows 10', '0', '登录成功', '2024-01-13 17:38:14');
+INSERT INTO `sys_logininfor` VALUES (120, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-13 17:48:57');
+INSERT INTO `sys_logininfor` VALUES (121, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-13 17:49:38');
+INSERT INTO `sys_logininfor` VALUES (122, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-13 20:54:23');
+INSERT INTO `sys_logininfor` VALUES (123, '13529312478', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '注册成功', '2024-01-13 21:59:08');
+INSERT INTO `sys_logininfor` VALUES (124, '13529312478', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-13 22:01:25');
+INSERT INTO `sys_logininfor` VALUES (125, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-14 12:13:09');
+INSERT INTO `sys_logininfor` VALUES (126, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-14 12:32:05');
+INSERT INTO `sys_logininfor` VALUES (127, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-14 13:09:57');
+INSERT INTO `sys_logininfor` VALUES (128, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '退出成功', '2024-01-14 13:26:32');
+INSERT INTO `sys_logininfor` VALUES (129, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-14 13:28:10');
+INSERT INTO `sys_logininfor` VALUES (130, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 00:23:24');
+INSERT INTO `sys_logininfor` VALUES (131, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 10:37:00');
+INSERT INTO `sys_logininfor` VALUES (132, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '退出成功', '2024-01-15 12:13:04');
+INSERT INTO `sys_logininfor` VALUES (133, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 12:13:10');
+INSERT INTO `sys_logininfor` VALUES (134, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 12:13:34');
+INSERT INTO `sys_logininfor` VALUES (135, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 12:14:14');
+INSERT INTO `sys_logininfor` VALUES (136, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '退出成功', '2024-01-15 14:36:17');
+INSERT INTO `sys_logininfor` VALUES (137, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 14:36:20');
+INSERT INTO `sys_logininfor` VALUES (138, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '退出成功', '2024-01-15 14:40:23');
+INSERT INTO `sys_logininfor` VALUES (139, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 14:40:26');
+INSERT INTO `sys_logininfor` VALUES (140, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 14:58:46');
+INSERT INTO `sys_logininfor` VALUES (141, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 20:46:09');
+INSERT INTO `sys_logininfor` VALUES (142, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 21:38:45');
+INSERT INTO `sys_logininfor` VALUES (143, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '退出成功', '2024-01-15 21:39:16');
+INSERT INTO `sys_logininfor` VALUES (144, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-15 21:39:19');
+INSERT INTO `sys_logininfor` VALUES (145, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-16 00:40:23');
+INSERT INTO `sys_logininfor` VALUES (146, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-16 20:07:45');
+INSERT INTO `sys_logininfor` VALUES (147, 'admin', '192.168.0.107', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-01-16 20:36:21');
+INSERT INTO `sys_logininfor` VALUES (148, 'admin', '192.168.0.107', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-01-16 20:36:39');
+INSERT INTO `sys_logininfor` VALUES (149, 'admin', '192.168.0.107', '内网IP', 'Chrome Mobile', 'Android Mobile', '0', '登录成功', '2024-01-16 20:40:06');
+INSERT INTO `sys_logininfor` VALUES (150, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-16 20:48:27');
+INSERT INTO `sys_logininfor` VALUES (151, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-16 20:49:24');
+INSERT INTO `sys_logininfor` VALUES (152, 'admin', '127.0.0.1', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-16 21:20:12');
+INSERT INTO `sys_logininfor` VALUES (153, 'admin', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-16 21:44:20');
+INSERT INTO `sys_logininfor` VALUES (154, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-16 21:55:05');
+INSERT INTO `sys_logininfor` VALUES (155, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-16 21:56:24');
+INSERT INTO `sys_logininfor` VALUES (156, 'admin', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-16 21:59:29');
+INSERT INTO `sys_logininfor` VALUES (157, 'admin', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-16 22:07:47');
+INSERT INTO `sys_logininfor` VALUES (158, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-17 18:07:12');
+INSERT INTO `sys_logininfor` VALUES (159, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-18 19:57:30');
+INSERT INTO `sys_logininfor` VALUES (160, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-20 14:36:28');
+INSERT INTO `sys_logininfor` VALUES (161, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-20 14:44:13');
+INSERT INTO `sys_logininfor` VALUES (162, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-20 16:16:49');
+INSERT INTO `sys_logininfor` VALUES (163, 'admin', '127.0.0.1', '内网IP', 'Chrome 11', 'Windows 10', '0', '登录成功', '2024-01-20 16:26:09');
+INSERT INTO `sys_logininfor` VALUES (164, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-21 11:51:47');
+INSERT INTO `sys_logininfor` VALUES (165, 'admin', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-21 12:56:27');
+INSERT INTO `sys_logininfor` VALUES (166, 'admin', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-21 13:05:48');
+INSERT INTO `sys_logininfor` VALUES (167, 'admin', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '退出成功', '2024-01-21 13:42:39');
+INSERT INTO `sys_logininfor` VALUES (168, 'admin', '192.168.0.106', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-21 13:42:45');
+INSERT INTO `sys_logininfor` VALUES (169, 'admin', '192.168.0.107', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-22 19:18:21');
+INSERT INTO `sys_logininfor` VALUES (170, 'admin', '192.168.0.104', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-25 15:13:17');
+INSERT INTO `sys_logininfor` VALUES (171, 'admin', '192.168.0.104', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-25 20:47:06');
+INSERT INTO `sys_logininfor` VALUES (172, 'admin', '192.168.0.104', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-25 20:47:12');
+INSERT INTO `sys_logininfor` VALUES (173, 'admin', '192.168.0.104', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-25 21:46:36');
+INSERT INTO `sys_logininfor` VALUES (174, 'admin', '192.168.0.105', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-25 21:47:53');
+INSERT INTO `sys_logininfor` VALUES (175, 'admin', '192.168.0.105', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-26 17:34:01');
+INSERT INTO `sys_logininfor` VALUES (176, 'admin', '192.168.0.105', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-27 11:01:11');
+INSERT INTO `sys_logininfor` VALUES (177, 'admin', '127.0.0.1', '内网IP', 'Chrome 12', 'Windows 10', '0', '登录成功', '2024-01-27 11:55:13');
+INSERT INTO `sys_logininfor` VALUES (178, 'admin', '192.168.0.105', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '退出成功', '2024-01-27 12:01:50');
+INSERT INTO `sys_logininfor` VALUES (179, 'admin', '192.168.0.105', '内网IP', 'Mobile Safari', 'iOS 11 (iPhone)', '0', '登录成功', '2024-01-27 12:01:54');
+INSERT INTO `sys_logininfor` VALUES (180, 'admin', '192.168.0.101', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-27 12:38:55');
+INSERT INTO `sys_logininfor` VALUES (181, 'admin', '192.168.0.101', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '退出成功', '2024-01-27 12:39:01');
+INSERT INTO `sys_logininfor` VALUES (182, 'admin', '192.168.0.101', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-27 12:39:06');
+INSERT INTO `sys_logininfor` VALUES (183, 'admin', '192.168.0.101', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-27 12:52:23');
+INSERT INTO `sys_logininfor` VALUES (184, 'admin', '192.168.0.101', '内网IP', 'Apple WebKit', 'Mac OS X (iPhone)', '0', '登录成功', '2024-01-27 12:55:46');
 
 -- ----------------------------
 -- Table structure for sys_menu
@@ -1027,7 +1130,7 @@ CREATE TABLE `sys_oper_log`  (
   INDEX `idx_sys_oper_log_bt`(`business_type` ASC) USING BTREE,
   INDEX `idx_sys_oper_log_s`(`status` ASC) USING BTREE,
   INDEX `idx_sys_oper_log_ot`(`oper_time` ASC) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 172 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 197 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '操作日志记录' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_oper_log
@@ -1104,6 +1207,31 @@ INSERT INTO `sys_oper_log` VALUES (168, '产品', 1, 'com.ruoyi.eng.controller.P
 INSERT INTO `sys_oper_log` VALUES (169, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"eng/productCollect/index\",\"createTime\":\"2024-01-10 22:32:28\",\"icon\":\"#\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":2028,\"menuName\":\"收藏\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2001,\"path\":\"productCollect\",\"perms\":\"eng:productCollect:list\",\"status\":\"1\",\"updateBy\":\"admin\",\"visible\":\"1\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-13 12:34:25', 22);
 INSERT INTO `sys_oper_log` VALUES (170, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"eng/productCollect/index\",\"createTime\":\"2024-01-10 22:32:28\",\"icon\":\"#\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":2028,\"menuName\":\"收藏\",\"menuType\":\"C\",\"orderNum\":1,\"params\":{},\"parentId\":2001,\"path\":\"productCollect\",\"perms\":\"eng:productCollect:list\",\"status\":\"1\",\"updateBy\":\"admin\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-13 12:34:31', 9);
 INSERT INTO `sys_oper_log` VALUES (171, '菜单管理', 2, 'com.ruoyi.web.controller.system.SysMenuController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/menu', '127.0.0.1', '内网IP', '{\"children\":[],\"component\":\"eng/category/index\",\"createTime\":\"2024-01-10 22:22:25\",\"icon\":\"#\",\"isCache\":\"0\",\"isFrame\":\"1\",\"menuId\":2022,\"menuName\":\"产品分类\",\"menuType\":\"C\",\"orderNum\":0,\"params\":{},\"parentId\":2001,\"path\":\"category\",\"perms\":\"eng:category:list\",\"status\":\"0\",\"updateBy\":\"admin\",\"visible\":\"0\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-13 12:34:37', 8);
+INSERT INTO `sys_oper_log` VALUES (172, '参数管理', 2, 'com.ruoyi.web.controller.system.SysConfigController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/config', '127.0.0.1', '内网IP', '{\"configId\":4,\"configKey\":\"sys.account.captchaEnabled\",\"configName\":\"账号自助-验证码开关\",\"configType\":\"Y\",\"configValue\":\"false\",\"createBy\":\"admin\",\"createTime\":\"2024-01-08 23:45:26\",\"params\":{},\"remark\":\"是否开启验证码功能（true开启，false关闭）\",\"updateBy\":\"admin\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-13 17:36:46', 23);
+INSERT INTO `sys_oper_log` VALUES (173, '参数管理', 2, 'com.ruoyi.web.controller.system.SysConfigController.edit()', 'PUT', 1, 'admin', '研发部门', '/system/config', '127.0.0.1', '内网IP', '{\"configId\":5,\"configKey\":\"sys.account.registerUser\",\"configName\":\"账号自助-是否开启用户注册功能\",\"configType\":\"Y\",\"configValue\":\"true\",\"createBy\":\"admin\",\"createTime\":\"2024-01-08 23:45:26\",\"params\":{},\"remark\":\"是否开启注册用户功能（true开启，false关闭）\",\"updateBy\":\"admin\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-13 17:36:54', 29);
+INSERT INTO `sys_oper_log` VALUES (174, '参数管理', 9, 'com.ruoyi.web.controller.system.SysConfigController.refreshCache()', 'DELETE', 1, 'admin', '研发部门', '/system/config/refreshCache', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-13 17:36:58', 18);
+INSERT INTO `sys_oper_log` VALUES (175, '参数管理', 9, 'com.ruoyi.web.controller.system.SysConfigController.refreshCache()', 'DELETE', 1, 'admin', '研发部门', '/system/config/refreshCache', '127.0.0.1', '内网IP', '{}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-13 17:38:32', 12);
+INSERT INTO `sys_oper_log` VALUES (176, '公司配置', 2, 'com.ruoyi.eng.controller.CompanyConfigController.edit()', 'PUT', 1, 'admin', '研发部门', '/eng/companyConfig', '127.0.0.1', '内网IP', '{\"address\":\"尖沙咀柯士甸路25號 永利大樓 2/F A室\",\"businessHours\":\"9-6pm\",\"carousel\":\"/profile/upload/2024/01/12/carousel1_20240112182218A003.jpg,/profile/upload/2024/01/12/carousel2_20240112182222A004.png\",\"cover\":\"/profile/upload/2024/01/12/cover_20240112182214A002.png\",\"createBy\":\"\",\"createTime\":\"2024-01-12 18:27:43\",\"email\":\"info@30eng.com.hk\",\"id\":1,\"intro\":\"<h3><strong class=\\\"ql-size-large\\\">關於叁拾工程</strong></h3><p><br></p><h5><span style=\\\"color: rgb(68, 68, 68);\\\" class=\\\"ql-size-large\\\">我們是專科專業工程團隊, 主要業務為:</span></h5><p><br></p><h5><span style=\\\"color: rgb(136, 136, 136);\\\" class=\\\"ql-size-large\\\">1. NeatRoot 品牌無土植物綠化系統</span></h5><h5><span style=\\\"color: rgb(136, 136, 136);\\\" class=\\\"ql-size-large\\\">2. 實木/複合木地板</span></h5><h5><span style=\\\"color: rgb(136, 136, 136);\\\" class=\\\"ql-size-large\\\">3. 戶外防水木地板</span></h5><h5><span style=\\\"color: rgb(136, 136, 136);\\\" class=\\\"ql-size-large\\\">4. 木地板清潔翻新及打磨工程</span></h5>\",\"lat\":22.3,\"lng\":114.18,\"logo\":\"/profile/upload/2024/01/12/logo_20240112182207A001.png\",\"name\":\"叁拾工程有限公司\",\"params\":{},\"phone\":\"9519-3556\",\"updateBy\":\"\",\"updateTime\":\"2024-01-20 20:53:01\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 20:53:01', 23);
+INSERT INTO `sys_oper_log` VALUES (177, '公司配置', 2, 'com.ruoyi.eng.controller.CompanyConfigController.edit()', 'PUT', 1, 'admin', '研发部门', '/eng/companyConfig', '127.0.0.1', '内网IP', '{\"address\":\"尖沙咀柯士甸路25號 永利大樓 2/F A室\",\"businessHours\":\"9-6pm\",\"carousel\":\"/profile/upload/2024/01/12/carousel1_20240112182218A003.jpg,/profile/upload/2024/01/12/carousel2_20240112182222A004.png\",\"cover\":\"/profile/upload/2024/01/12/cover_20240112182214A002.png\",\"createBy\":\"\",\"createTime\":\"2024-01-12 18:27:43\",\"email\":\"info@30eng.com.hk\",\"id\":1,\"intro\":\"<h2><strong class=\\\"ql-size-large\\\">關於叁拾工程</strong></h2><p><br></p><h4><span style=\\\"color: rgb(68, 68, 68);\\\" class=\\\"ql-size-large\\\">我們是專科專業工程團隊, 主要業務為:</span></h4><p><br></p><h4><span style=\\\"color: rgb(136, 136, 136);\\\" class=\\\"ql-size-large\\\">1. NeatRoot 品牌無土植物綠化系統</span></h4><h4><span style=\\\"color: rgb(136, 136, 136);\\\" class=\\\"ql-size-large\\\">2. 實木/複合木地板</span></h4><h4><span style=\\\"color: rgb(136, 136, 136);\\\" class=\\\"ql-size-large\\\">3. 戶外防水木地板</span></h4><h4><span style=\\\"color: rgb(136, 136, 136);\\\" class=\\\"ql-size-large\\\">4. 木地板清潔翻新及打磨工程</span></h4>\",\"lat\":22.3,\"lng\":114.18,\"logo\":\"/profile/upload/2024/01/12/logo_20240112182207A001.png\",\"name\":\"叁拾工程有限公司\",\"params\":{},\"phone\":\"9519-3556\",\"updateBy\":\"\",\"updateTime\":\"2024-01-20 20:53:22\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 20:53:22', 7);
+INSERT INTO `sys_oper_log` VALUES (178, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":1,\"userId\":1}', NULL, 1, '\r\n### Error updating database.  Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\r\n### The error may exist in com/ruoyi/eng/mapper/ProductCollectMapper.java (best guess)\r\n### The error may involve com.ruoyi.eng.mapper.ProductCollectMapper.insert-Inline\r\n### The error occurred while setting parameters\r\n### SQL: INSERT INTO en_product_collect  ( id,   del_flag,  create_time,  update_time )  VALUES (  ?,   ?,  ?,  ?  )\r\n### Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\n; Field \'user_id\' doesn\'t have a default value; nested exception is java.sql.SQLException: Field \'user_id\' doesn\'t have a default value', '2024-01-20 22:44:02', 100);
+INSERT INTO `sys_oper_log` VALUES (179, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":1,\"userId\":1}', NULL, 1, '\r\n### Error updating database.  Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\r\n### The error may exist in com/ruoyi/eng/mapper/ProductCollectMapper.java (best guess)\r\n### The error may involve com.ruoyi.eng.mapper.ProductCollectMapper.insert-Inline\r\n### The error occurred while setting parameters\r\n### SQL: INSERT INTO en_product_collect  ( id,   del_flag,  create_time,  update_time )  VALUES (  ?,   ?,  ?,  ?  )\r\n### Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\n; Field \'user_id\' doesn\'t have a default value; nested exception is java.sql.SQLException: Field \'user_id\' doesn\'t have a default value', '2024-01-20 22:44:44', 8);
+INSERT INTO `sys_oper_log` VALUES (180, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":1,\"userId\":1}', NULL, 1, '\r\n### Error updating database.  Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\r\n### The error may exist in com/ruoyi/eng/mapper/ProductCollectMapper.java (best guess)\r\n### The error may involve com.ruoyi.eng.mapper.ProductCollectMapper.insert-Inline\r\n### The error occurred while setting parameters\r\n### SQL: INSERT INTO en_product_collect  ( id,   del_flag,  create_time,  update_time )  VALUES (  ?,   ?,  ?,  ?  )\r\n### Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\n; Field \'user_id\' doesn\'t have a default value; nested exception is java.sql.SQLException: Field \'user_id\' doesn\'t have a default value', '2024-01-20 22:44:46', 7);
+INSERT INTO `sys_oper_log` VALUES (181, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":1,\"userId\":1}', NULL, 1, '\r\n### Error updating database.  Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\r\n### The error may exist in com/ruoyi/eng/mapper/ProductCollectMapper.java (best guess)\r\n### The error may involve com.ruoyi.eng.mapper.ProductCollectMapper.insert-Inline\r\n### The error occurred while setting parameters\r\n### SQL: INSERT INTO en_product_collect  ( id,   del_flag,  create_time,  update_time )  VALUES (  ?,   ?,  ?,  ?  )\r\n### Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\n; Field \'user_id\' doesn\'t have a default value; nested exception is java.sql.SQLException: Field \'user_id\' doesn\'t have a default value', '2024-01-20 22:45:07', 12589);
+INSERT INTO `sys_oper_log` VALUES (182, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":1,\"userId\":1}', NULL, 1, '\r\n### Error updating database.  Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\r\n### The error may exist in com/ruoyi/eng/mapper/ProductCollectMapper.java (best guess)\r\n### The error may involve com.ruoyi.eng.mapper.ProductCollectMapper.insert-Inline\r\n### The error occurred while setting parameters\r\n### SQL: INSERT INTO en_product_collect  ( id,   del_flag,  create_time,  update_time )  VALUES (  ?,   ?,  ?,  ?  )\r\n### Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\n; Field \'user_id\' doesn\'t have a default value; nested exception is java.sql.SQLException: Field \'user_id\' doesn\'t have a default value', '2024-01-20 22:45:49', 7);
+INSERT INTO `sys_oper_log` VALUES (183, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":1,\"userId\":1}', NULL, 1, '\r\n### Error updating database.  Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\r\n### The error may exist in com/ruoyi/eng/mapper/ProductCollectMapper.java (best guess)\r\n### The error may involve com.ruoyi.eng.mapper.ProductCollectMapper.insert-Inline\r\n### The error occurred while setting parameters\r\n### SQL: INSERT INTO en_product_collect  ( id,   del_flag,  create_time,  update_time )  VALUES (  ?,   ?,  ?,  ?  )\r\n### Cause: java.sql.SQLException: Field \'user_id\' doesn\'t have a default value\n; Field \'user_id\' doesn\'t have a default value; nested exception is java.sql.SQLException: Field \'user_id\' doesn\'t have a default value', '2024-01-20 22:48:17', 8646);
+INSERT INTO `sys_oper_log` VALUES (184, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":1,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 22:51:28', 47);
+INSERT INTO `sys_oper_log` VALUES (185, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":2,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 22:53:20', 9);
+INSERT INTO `sys_oper_log` VALUES (186, '收藏', 2, 'com.ruoyi.eng.controller.ProductCollectController.edit()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/cancelCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":2,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 22:53:33', 42);
+INSERT INTO `sys_oper_log` VALUES (187, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":2,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 22:53:42', 10);
+INSERT INTO `sys_oper_log` VALUES (188, '收藏', 2, 'com.ruoyi.eng.controller.ProductCollectController.edit()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/cancelCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":2,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 22:53:47', 10);
+INSERT INTO `sys_oper_log` VALUES (189, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":2,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 22:54:54', 10);
+INSERT INTO `sys_oper_log` VALUES (190, '收藏', 2, 'com.ruoyi.eng.controller.ProductCollectController.edit()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/cancelCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":2,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 22:54:54', 9);
+INSERT INTO `sys_oper_log` VALUES (191, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":2,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 22:54:55', 9);
+INSERT INTO `sys_oper_log` VALUES (192, '收藏', 2, 'com.ruoyi.eng.controller.ProductCollectController.edit()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/cancelCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":2,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 22:54:55', 7);
+INSERT INTO `sys_oper_log` VALUES (193, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":2,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-20 22:54:56', 8);
+INSERT INTO `sys_oper_log` VALUES (194, '收藏', 2, 'com.ruoyi.eng.controller.ProductCollectController.edit()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/cancelCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":2,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-21 11:52:23', 30);
+INSERT INTO `sys_oper_log` VALUES (195, '收藏', 1, 'com.ruoyi.eng.controller.ProductCollectController.add()', 'POST', 1, 'admin', '研发部门', '/eng/productCollect/addCollect', '192.168.0.107', '内网IP', '{\"params\":{},\"productId\":3,\"userId\":1}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-21 11:52:26', 15);
+INSERT INTO `sys_oper_log` VALUES (196, '公司配置', 2, 'com.ruoyi.eng.controller.CompanyConfigController.edit()', 'PUT', 1, 'admin', '研发部门', '/eng/companyConfig', '127.0.0.1', '内网IP', '{\"address\":\"尖沙咀柯士甸路25號 永利大樓 2/F A室\",\"businessHours\":\"9-6pm\",\"carousel\":\"/profile/upload/2024/01/12/carousel1_20240112182218A003.jpg,/profile/upload/2024/01/12/carousel2_20240112182222A004.png\",\"cover\":\"/profile/upload/2024/01/12/cover_20240112182214A002.png\",\"createBy\":\"\",\"createTime\":\"2024-01-12 18:27:43\",\"email\":\"info@30eng.com.hk\",\"id\":1,\"intro\":\"<h3><strong class=\\\"ql-size-large\\\">關於叁拾工程</strong></h3><p><br></p><h5><span class=\\\"ql-size-large\\\" style=\\\"color: rgb(68, 68, 68);\\\">我們是專科專業工程團隊, 主要業務為:</span></h5><p><br></p><h6><span class=\\\"ql-size-large\\\" style=\\\"color: rgb(136, 136, 136);\\\">1. NeatRoot 品牌無土植物綠化系統</span></h6><h6><span class=\\\"ql-size-large\\\" style=\\\"color: rgb(136, 136, 136);\\\">2. 實木/複合木地板</span></h6><h6><span class=\\\"ql-size-large\\\" style=\\\"color: rgb(136, 136, 136);\\\">3. 戶外防水木地板</span></h6><h6><span class=\\\"ql-size-large\\\" style=\\\"color: rgb(136, 136, 136);\\\">4. 木地板清潔翻新及打磨工程</span></h6>\",\"lat\":22.3,\"lng\":114.18,\"logo\":\"/profile/upload/2024/01/12/logo_20240112182207A001.png\",\"name\":\"叁拾工程有限公司\",\"params\":{},\"phone\":\"9519-3556\",\"updateBy\":\"\",\"updateTime\":\"2024-01-27 12:56:42\"}', '{\"msg\":\"操作成功\",\"code\":200}', 0, NULL, '2024-01-27 12:56:42', 19);
 
 -- ----------------------------
 -- Table structure for sys_post
@@ -1299,13 +1427,13 @@ CREATE TABLE `sys_user`  (
   `update_time` datetime NULL DEFAULT NULL COMMENT '更新时间',
   `remark` varchar(500) CHARACTER SET utf8mb4 COLLATE utf8mb4_general_ci NULL DEFAULT NULL COMMENT '备注',
   PRIMARY KEY (`user_id`) USING BTREE
-) ENGINE = InnoDB AUTO_INCREMENT = 100 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户信息表' ROW_FORMAT = Dynamic;
+) ENGINE = InnoDB AUTO_INCREMENT = 3 CHARACTER SET = utf8mb4 COLLATE = utf8mb4_general_ci COMMENT = '用户信息表' ROW_FORMAT = Dynamic;
 
 -- ----------------------------
 -- Records of sys_user
 -- ----------------------------
-INSERT INTO `sys_user` VALUES (1, 103, 'admin', '若依', '00', 'ry@163.com', '15888888888', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2024-01-12 17:47:10', 'admin', '2024-01-08 23:45:26', '', '2024-01-12 17:47:10', '管理员');
-INSERT INTO `sys_user` VALUES (2, 105, 'ry', '若依', '00', 'ry@qq.com', '15666666666', '1', '', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '127.0.0.1', '2024-01-08 23:45:26', 'admin', '2024-01-08 23:45:26', '', NULL, '测试员');
+INSERT INTO `sys_user` VALUES (1, 103, 'admin', '30ENG', '00', '30ENG@163.com', '15888888888', '1', '/profile/upload/2024/01/12/avatar.png', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOZTH.ulu33dHOiBE8ByOhJIrdAu2', '0', '0', '192.168.0.101', '2024-01-27 12:55:46', 'admin', '2024-01-08 23:45:26', '', '2024-01-27 12:55:46', '管理员');
+INSERT INTO `sys_user` VALUES (2, NULL, '13529312478', '孙先生', '00', '1074237988@qq.com', '13529312478', '0', '', '$2a$10$TletiAanvPAkeyWOkcI0A.coR4WmymLaZAgmJF8eIfxsSJvOwo2vm', '0', '0', '127.0.0.1', '2024-01-13 22:01:25', '', '2024-01-13 21:59:07', '', '2024-01-13 22:01:25', NULL);
 
 -- ----------------------------
 -- Table structure for sys_user_post
