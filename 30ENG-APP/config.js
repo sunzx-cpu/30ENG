@@ -1,6 +1,6 @@
 // 应用全局配置
 module.exports = {
-  // baseUrl: 'http://8.217.7.156:8083',
+  // baseUrl: 'http://192.168.0.105:8083',
   baseUrl: 'http://8.217.7.156:81/prod-api',
   // 应用信息
   appInfo: {

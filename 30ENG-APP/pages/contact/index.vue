@@ -2,7 +2,9 @@
 	<view>
 		<menubar ref="menubar" />
 		<view class="mine-map">
-			<tm-images src="static/images/map.png"></tm-images>
+			<!-- <tm-images src="static/images/map.png"></tm-images> -->
+			<map style="width: 100%; height: 200px;" :latitude="latitude" :longitude="longitude" :show-location='true'
+				:markers="covers"></map>
 		</view>
 		<view class="mine-contact">
 			<view class="margin-left-lg margin-right-lg padding-top-lg">
@@ -78,6 +80,23 @@
 				listMargin: [0, 32],
 				listFontSize: 28,
 				formData: {},
+				// 地图
+				id: 0, // 使用 marker点击事件 需要填写id
+				title: 'map',
+				latitude: 22.300382,
+				longitude: 114.179425,
+				covers: [{
+					latitude: 22.300382,
+					longitude: 114.179425,
+					iconPath: '/static/location.png',
+					callout: {
+						content: '',
+						display: 'ALWAYS',
+						padding: 5,
+						borderWidth: 1,
+						borderRadius: 4
+					}
+				}]
 			}
 		},
 		mounted() {
@@ -90,6 +109,7 @@
 					this.companyInfo = res.data
 					this.companyInfo.logo = config.baseUrl + res.data.logo
 					this.companyInfo.cover = config.baseUrl + res.data.cover
+					this.covers[0].callout.content = this.companyInfo.address
 				})
 			},
 			// 留言

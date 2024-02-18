@@ -1,5 +1,6 @@
 {
     "name" : "30ENG",
+    "package" : "com.Twentythree.30ENG",
     "appid" : "__UNI__3FB8C4F",
     "description" : "叁拾工程",
     "versionName" : "1.0.1",
@@ -14,7 +15,9 @@
             "autoclose" : true,
             "delay" : 0
         },
-        "modules" : {},
+        "modules" : {
+            "Maps" : {}
+        },
         "distribute" : {
             "android" : {
                 "permissions" : [
@@ -39,7 +42,23 @@
                 "dSYMs" : false
             },
             "sdkConfigs" : {
-                "ad" : {}
+                "ad" : {},
+                "maps" : {
+                    "amap" : {
+                        "name" : "amap_13529312478BsTljU6MT",
+                        "appkey_ios" : "32f5274123638aaa237c64eb58cb04fc",
+                        "appkey_android" : "bdd58d46df0aa5d7bfac6bab5e0bf50f"
+                    }
+                },
+                "payment" : {},
+                "geolocation" : {
+                    "amap" : {
+                        "name" : "",
+                        "__platform__" : [ "ios", "android" ],
+                        "appkey_ios" : "32f5274123638aaa237c64eb58cb04fc",
+                        "appkey_android" : "bdd58d46df0aa5d7bfac6bab5e0bf50f"
+                    }
+                }
             },
             "icons" : {
                 "android" : {
