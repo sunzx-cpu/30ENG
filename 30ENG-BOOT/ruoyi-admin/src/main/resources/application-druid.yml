@@ -7,10 +7,10 @@ spring:
             # 主库数据源
             master:
                 url: jdbc:mysql://127.0.0.1:3306/engineering_db?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
-#                username: root
-#                password: 12345678
-                username: engineering_db
-                password: YknFjt4mRdWGYE8s
+                username: root
+                password: 12345678
+#                username: engineering_db
+#                password: YknFjt4mRdWGYE8s
             # 从库数据源
             slave:
                 # 从数据源开关/默认关闭
