@@ -3,8 +3,8 @@
     "package" : "com.Twentythree.30ENG",
     "appid" : "__UNI__3FB8C4F",
     "description" : "叁拾工程",
-    "versionName" : "1.0.3",
-    "versionCode" : 103,
+    "versionName" : "1.0.4",
+    "versionCode" : 104,
     "transformPx" : false,
     "app-plus" : {
         "usingComponents" : true,
@@ -39,7 +39,8 @@
                 ]
             },
             "ios" : {
-                "dSYMs" : false
+                "dSYMs" : false,
+                "idfa" : false
             },
             "sdkConfigs" : {
                 "ad" : {},
