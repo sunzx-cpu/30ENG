@@ -3,8 +3,8 @@
     "package" : "com.Twentythree.30ENG",
     "appid" : "__UNI__3FB8C4F",
     "description" : "叁拾工程",
-    "versionName" : "1.0.4",
-    "versionCode" : 104,
+    "versionName" : "1.0.5",
+    "versionCode" : 105,
     "transformPx" : false,
     "app-plus" : {
         "usingComponents" : true,
