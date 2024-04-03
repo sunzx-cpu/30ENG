@@ -3,15 +3,15 @@
 		"^tm-(.*)": "@/tm-vuetify/components/tm-$1/tm-$1.vue"
 	},
 	"pages": [{
-			"path": "pages/login",
-			"style": {
-				"navigationBarTitleText": "登录",
-				"navigationStyle": "custom"
-			}
-		}, {
 			"path": "pages/index",
 			"style": {
 				"navigationBarTitleText": "30ENG",
+				"navigationStyle": "custom"
+			}
+		}, {
+			"path": "pages/login",
+			"style": {
+				"navigationBarTitleText": "登录",
 				"navigationStyle": "custom"
 			}
 		}, {
@@ -50,8 +50,8 @@
 		{
 			"path": "pages/contact/index",
 			"style": {
-				"navigationBarTitleText": "聯絡我們",
-				"navigationStyle": "custom"
+				"navigationBarTitleText": "聯絡我們"
+				// "navigationStyle": "custom"
 			}
 		}
 	],

@@ -19,18 +19,18 @@ let list = ["navigateTo", "redirectTo", "reLaunch", "switchTab"]
 list.forEach(item => {
   uni.addInterceptor(item, {
     invoke(to) {
-      if (getToken()) {
-        if (to.url === loginPage) {
-          uni.reLaunch({ url: "/pages/index" })
-        }
-        return true
-      } else {
-        if (checkWhite(to.url)) {
-          return true
-        }
-        uni.reLaunch({ url: loginPage })
-        return false
-      }
+      // if (getToken()) {
+      //   if (to.url === loginPage) {
+      //     uni.reLaunch({ url: "/pages/index" })
+      //   }
+      //   return true
+      // } else {
+      //   if (checkWhite(to.url)) {
+      //     return true
+      //   }
+      //   uni.reLaunch({ url: loginPage })
+      //   return false
+      // }
     },
     fail(err) {
       console.log(err)

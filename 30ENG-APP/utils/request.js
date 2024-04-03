@@ -38,14 +38,14 @@ const request = config => {
         const code = res.data.code || 200
         const msg = errorCode[code] || res.data.msg || errorCode['default']
         if (code === 401) {
-          showConfirm('登录状态已过期，您可以继续留在该页面，或者重新登录?').then(res => {
-            if (res.confirm) {
-              store.dispatch('LogOut').then(res => {
+          // showConfirm('登錄狀態已過期，您可以繼續留在該頁面，或者重新登錄?').then(res => {
+            // if (res.confirm) {
+              // this.$store.dispatch('LogOut').then(res => {
                 uni.reLaunch({ url: '/pages/login' })
-              })
-            }
-          })
-          reject('无效的会话，或者会话已过期，请重新登录。')
+              // })
+            // }
+          // })
+          reject('無效的會話，或者會話已過期，請重新登錄。')
         } else if (code === 500) {
           toast(msg)
           reject('500')

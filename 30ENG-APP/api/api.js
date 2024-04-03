@@ -87,3 +87,11 @@ export function getScoreList() {
     method: 'get'
   })
 }
+
+// 账户注销
+export function deleteUser() {
+  return request({
+    url: '/app/api/deleteUser',
+    method: 'get'
+  })
+}

@@ -18,7 +18,7 @@
 
 		<tm-poup v-model="showLeftMenu" :position="pos" width="500">
 			<view class="pop-content text-center">
-				<tm-avatar :size="180" :src="$store.state.user.avatar"></tm-avatar>
+				<tm-avatar :size="180" :src="$store.state.user.avatar || '/static/avatar.png'"></tm-avatar>
 				<view class="pop-text1 text-bold">
 					<text>{{ $store.state.user.name }}</text>
 				</view>
@@ -35,7 +35,13 @@
 						@click="clickListItem(item)"></tm-listitem>
 				</view>
 				<view class="margin-left-lg margin-right-lg margin-top-lg">
-					<tm-button bgcolor="#249C13" block size="l" :height="70" @click="handleLogout">退出登錄</tm-button>
+					<view v-if="$getToken()">
+						<tm-button bgcolor="#249C13" block size="l" :height="70" @click="handleLogout">退出登錄</tm-button>
+						<view class="margin-top-sm">
+							<tm-button block size="l" :height="70" @click="handleDeleteUser">賬戶註銷</tm-button>
+						</view>
+					</view>
+					<tm-button bgcolor="#249C13" block size="l" :height="70" @click="handleLogin" v-else>登錄</tm-button>
 				</view>
 			</view>
 		</tm-poup>
@@ -112,11 +118,14 @@
 				});
 			},
 			handleLogout() {
-				this.$modal.confirm('確定註銷並退出系統嗎？').then(() => {
+				this.$modal.confirm('確定退出系統嗎？').then(() => {
 					this.$store.dispatch('LogOut').then(() => {
-						this.$tab.reLaunch('/pages/index')
+						this.$tab.reLaunch('/pages/login')
 					})
 				})
+			},
+			handleLogin() {
+				this.$tab.reLaunch('/pages/login')
 			},
 			clickListItem(item) {
 				if (item.type === 'switchTab') {
@@ -135,6 +144,19 @@
 				}
 				this.showLeftMenu = false
 			},
+			// 账户注销
+			handleDeleteUser() {
+				this.$modal.confirm('確定註銷賬戶嗎？').then(() => {
+					api.deleteUser().then(res => {
+						uni.$tm.toast("賬戶已註銷")
+						setTimeout(() => {
+							this.$store.dispatch('LogOut').then(() => {
+								this.$tab.reLaunch('/pages/login')
+							})
+						}, 1000);
+					})
+				})
+			}
 		}
 	}
 </script>

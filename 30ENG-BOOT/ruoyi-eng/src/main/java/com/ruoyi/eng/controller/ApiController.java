@@ -6,6 +6,7 @@ import com.ruoyi.common.core.domain.entity.SysUser;
 import com.ruoyi.common.core.page.TableDataInfo;
 import com.ruoyi.eng.domain.*;
 import com.ruoyi.eng.service.*;
+import com.ruoyi.system.service.ISysUserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,6 +34,8 @@ public class ApiController extends BaseController {
     private IQuoteOrderService quoteOrderService;
     @Autowired
     private IScoreService scoreService;
+    @Autowired
+    private ISysUserService sysUserService;
 
     /**
      * 获取公司配置详细信息
@@ -56,7 +59,7 @@ public class ApiController extends BaseController {
     @GetMapping("/getProductList")
     public TableDataInfo getProductList(Product product) {
         startPage();
-        product.setUserId(getUserId());
+//        product.setUserId(getUserId());
         List<Product> list = productService.selectProductList(product);
         return getDataTable(list);
     }
@@ -129,5 +132,13 @@ public class ApiController extends BaseController {
         startPage();
         List<Score> list = scoreService.list();
         return getDataTable(list);
+    }
+
+    /**
+     * 账户注销
+     */
+    @GetMapping("/deleteUser")
+    public AjaxResult deleteUser() {
+        return AjaxResult.success(sysUserService.deleteUserById(getUserId()));
     }
 }

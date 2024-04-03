@@ -1,10 +1,11 @@
 <template>
 	<view>
-		<menubar ref="menubar" />
+		<!-- <menubar ref="menubar" /> -->
 		<view class="mine-map">
 			<!-- <tm-images src="static/images/map.png"></tm-images> -->
 			<map style="width: 100%; height: 200px;" :latitude="latitude" :longitude="longitude" :show-location='true'
-				:markers="covers"></map>
+				:markers="covers">
+			</map>
 		</view>
 		<view class="mine-contact">
 			<view class="margin-left-lg margin-right-lg padding-top-lg">
